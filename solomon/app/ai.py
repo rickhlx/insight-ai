@@ -1,0 +1,113 @@
+import openai
+from transformers import GPT2TokenizerFast
+import milvus
+import os
+
+
+MODEL_NAME = "curie"
+COMPLETIONS_MODEL = "text-davinci-003"
+DOC_EMBEDDINGS_MODEL = f"text-search-{MODEL_NAME}-doc-001"
+QUERY_EMBEDDINGS_MODEL = f"text-search-{MODEL_NAME}-query-001"
+COMPLETIONS_TEMPERATURE = 1.0
+
+MAX_SECTION_LEN = 500
+SEPARATOR = "\n* "
+
+API_KEY = os.environ['OPENAI_API_KEY']
+
+COMPLETIONS_API_PARAMS = {
+    # We use temperature of 0.0 because it gives the most predictable, factual answer.
+    "temperature": COMPLETIONS_TEMPERATURE,
+    "max_tokens": 500,
+    "model": COMPLETIONS_MODEL,
+    "api_key": API_KEY,
+}
+
+
+def get_embedding(text: str, model: str) -> list:
+    """
+    Get embeddings from the OpenAI API
+    """
+    result = openai.Embedding.create(
+        model=model,
+        input=text,
+        api_key=API_KEY
+    )
+    return result["data"][0]["embedding"]
+
+
+def get_doc_embedding(text: str) -> list:
+    """
+    Get document embeddings from the OpenAI API
+    """
+    return get_embedding(text, DOC_EMBEDDINGS_MODEL)
+
+
+def get_query_embedding(text: str) -> list:
+    """
+    Get the query embeddings from the OpenAI API
+    """
+    return get_embedding(text, QUERY_EMBEDDINGS_MODEL)
+
+
+def get_string_tokens(text: str) -> int:
+    tokenizer = GPT2TokenizerFast.from_pretrained("gpt2")
+    return len(tokenizer.tokenize(text))
+
+
+def construct_prompt(query: str, collection_name: str) -> str:
+    """
+    Fetch the relevant context based on the query by comparing
+    the query embeddings with the embeddings in the vector database.
+    """
+
+    separator_len = get_string_tokens(SEPARATOR)
+
+    query_embeddings = get_query_embedding(query)
+    collection = milvus.get_milvus_collection(collection_name)
+    most_relevant_document_sections = milvus.search_similar_embeddings(
+        collection, query_embeddings)
+
+    chosen_sections = []
+    chosen_sections_len = 0
+    chosen_sections_indexes = []
+
+    for results in most_relevant_document_sections:
+        # Add contexts until we run out of space.
+        id = results.id
+        tokens = results.entity.get('tokens')
+        content = results.entity.get('content')
+
+        document_section = content
+
+        chosen_sections_len += tokens + separator_len
+        if chosen_sections_len > MAX_SECTION_LEN:
+            break
+
+        chosen_sections.append(SEPARATOR + document_section.replace("\n", " "))
+        chosen_sections_indexes.append(str(id))
+
+    header = """Explain the following question using the following context. Be truthful and if you don't know the answer say "Sorry, I don't know"\n\nContext:\n"""
+
+    return header + "".join(chosen_sections) + "\n\nQ: " + query + " A:"
+
+
+def answer_query_with_context(
+    query: str,
+    collection_name: str,
+    show_prompt: bool = False
+) -> str:
+    prompt = construct_prompt(
+        query,
+        collection_name
+    )
+
+    if show_prompt:
+        print(prompt)
+
+    response = openai.Completion.create(
+        prompt=prompt,
+        ** COMPLETIONS_API_PARAMS
+    )
+
+    return response["choices"][0]["text"].strip(" \n")
