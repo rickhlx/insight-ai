@@ -36,6 +36,6 @@ def ask_question(question: Question):
         question_dict.update({"answer": "Do you have a question?"})
     else:
         answer = ai.answer_query_with_context(
-            question.question, MILVUS_COLLECTION, True)
+            question.question, MILVUS_COLLECTION)
         question_dict.update({"answer": answer})
     return question_dict
