@@ -11,11 +11,6 @@ async function postQuestion(question) {
   return response.json();
 }
 
-// question = postQuestion("Who are you?")
-//   .then((data) => {
-//     console.log(data.answer); // JSON data parsed by `data.json()` call
-//   });
-
 $(window).load(function() {
   $('.messages-content').mCustomScrollbar();
   setTimeout(function() {
