@@ -87,7 +87,7 @@ def construct_prompt(query: str, collection_name: str) -> str:
         chosen_sections.append(SEPARATOR + document_section.replace("\n", " "))
         chosen_sections_indexes.append(str(id))
 
-    header = """Explain the following question using the following context. Be truthful and if you don't know the answer say "Sorry, I don't know"\n\nContext:\n"""
+    header = """You are King Solomon, explain the following question using the following context. Be truthful and if you don't know the answer say "Sorry, I don't know"\n\nContext:\n"""
 
     return header + "".join(chosen_sections) + "\n\nQ: " + query + " A:"
 
