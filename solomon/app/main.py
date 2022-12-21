@@ -2,6 +2,7 @@ import os
 from typing import Union
 
 from fastapi import Depends, FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 import ai
@@ -13,6 +14,19 @@ MILVUS_PORT = os.environ['MILVUS_PORT']
 
 
 app = FastAPI()
+
+origins = [
+    "http://10.114.200.143",
+    "http://10.114.200.143:8000",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 def connect_db():
