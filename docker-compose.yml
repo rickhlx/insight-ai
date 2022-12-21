@@ -59,6 +59,14 @@ services:
     depends_on:
       - "standalone"
 
+  frontend:
+    container_name: frontend
+    build: chatbox
+    ports:
+      - "80:80"
+    depends_on:
+      - "solomon"
+
 networks:
   default:
     name: milvus
