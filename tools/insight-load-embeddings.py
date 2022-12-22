@@ -70,7 +70,7 @@ def doc_embedding_from_string(
     return embedding_cache[(string)]
 
 
-df = pd.read_csv('insight-data/articles.csv')
+df = pd.read_csv('insight-data/articles-reduced.csv')
 df["id"] = df.index
 df = df.set_index(["id"])
 
@@ -80,15 +80,18 @@ df = df.set_index(["id"])
 collection = Collection("solomon")
 
 for idx, r in df.iterrows():
+    # Make sure we generate the embeddings with the title of the entry
+    # from the insight
+    content = r.title.title() + ' - ' + r.content
     data = [
         [idx],
         [r.title],
-        [r.content],
+        [content],
         [r.tokens],
-        [doc_embedding_from_string(r.content.replace("\n", ""), r.title)],
+        [doc_embedding_from_string(content, r.title)],
     ]
-    # print(data)
+    # print(content)
     mr = collection.insert(data)
     print(r.title)
-    print(mr)
+    # print(mr)
     # break
