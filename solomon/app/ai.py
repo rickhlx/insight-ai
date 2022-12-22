@@ -106,9 +106,9 @@ def answer_query_with_context(
     if show_prompt:
         print(prompt)
 
-    # response = openai.Completion.create(
-    #     prompt=prompt,
-    #     ** COMPLETIONS_API_PARAMS
-    # )
+    response = openai.Completion.create(
+        prompt=prompt,
+        ** COMPLETIONS_API_PARAMS
+    )
 
-    # return response["choices"][0]["text"].strip(" \n")
+    return response["choices"][0]["text"].strip(" \n")
