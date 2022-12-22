@@ -8,7 +8,7 @@ MODEL_NAME = "curie"
 COMPLETIONS_MODEL = "text-davinci-003"
 DOC_EMBEDDINGS_MODEL = f"text-search-{MODEL_NAME}-doc-001"
 QUERY_EMBEDDINGS_MODEL = f"text-search-{MODEL_NAME}-query-001"
-COMPLETIONS_TEMPERATURE = 1.0
+COMPLETIONS_TEMPERATURE = 0.3
 
 MAX_SECTION_LEN = 500
 SEPARATOR = "\n* "
@@ -21,6 +21,7 @@ COMPLETIONS_API_PARAMS = {
     "max_tokens": 500,
     "model": COMPLETIONS_MODEL,
     "api_key": API_KEY,
+    "stop": ["Me:", "Solomon:"]
 }
 
 
@@ -87,15 +88,15 @@ def construct_prompt(query: str, collection_name: str) -> str:
         chosen_sections.append(SEPARATOR + document_section.replace("\n", " "))
         chosen_sections_indexes.append(str(id))
 
-    header = """You are King Solomon, explain the following question using the following context. Be truthful and if you don't know the answer say "Sorry, I don't know"\n\nContext:\n"""
+    header = """You are King Solomon, use the context to explain the following question. Be truthful and if you don't know the answer say "Sorry, I don't know"\n\nContext:\n"""
 
-    return header + "".join(chosen_sections) + "\n\nQ: " + query + " A:"
+    return header + "".join(chosen_sections) + "\n\nMe: " + query + " Solomon:"
 
 
 def answer_query_with_context(
     query: str,
     collection_name: str,
-    show_prompt: bool = False
+    show_prompt: bool = True
 ) -> str:
     prompt = construct_prompt(
         query,
@@ -105,9 +106,9 @@ def answer_query_with_context(
     if show_prompt:
         print(prompt)
 
-    response = openai.Completion.create(
-        prompt=prompt,
-        ** COMPLETIONS_API_PARAMS
-    )
+    # response = openai.Completion.create(
+    #     prompt=prompt,
+    #     ** COMPLETIONS_API_PARAMS
+    # )
 
-    return response["choices"][0]["text"].strip(" \n")
+    # return response["choices"][0]["text"].strip(" \n")
