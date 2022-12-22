@@ -82,7 +82,7 @@ collection = Collection("solomon")
 for idx, r in df.iterrows():
     # Make sure we generate the embeddings with the title of the entry
     # from the insight
-    content = r.title.title() + ' - ' + r.content
+    content = r.title.title() + ': ' + r.content
     data = [
         [idx],
         [r.title],
