@@ -98,7 +98,7 @@ def answer_query_with_context(
     show_prompt: bool = True
 ) -> str:
     prompt = construct_prompt(
-        query,
+        query.replace("you", "Solomon"),
         collection_name
     )
 
