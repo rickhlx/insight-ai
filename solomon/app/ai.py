@@ -8,7 +8,7 @@ MODEL_NAME = "curie"
 COMPLETIONS_MODEL = "text-davinci-003"
 DOC_EMBEDDINGS_MODEL = f"text-search-{MODEL_NAME}-doc-001"
 QUERY_EMBEDDINGS_MODEL = f"text-search-{MODEL_NAME}-query-001"
-COMPLETIONS_TEMPERATURE = 0.3
+COMPLETIONS_TEMPERATURE = 0.5
 
 MAX_SECTION_LEN = 500
 SEPARATOR = "\n* "
@@ -109,5 +109,6 @@ def answer_query_with_context(
         prompt=prompt,
         ** COMPLETIONS_API_PARAMS
     )
+    print(response["choices"][0]["text"].strip(" \n"))
 
     return response["choices"][0]["text"].strip(" \n")
