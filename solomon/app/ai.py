@@ -21,7 +21,6 @@ COMPLETIONS_API_PARAMS = {
     "max_tokens": 500,
     "model": COMPLETIONS_MODEL,
     "api_key": API_KEY,
-    "stop": ["Me:", "Solomon:"]
 }
 
 
