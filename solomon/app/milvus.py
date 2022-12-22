@@ -16,7 +16,7 @@ def search_similar_embeddings(collection: Collection, embeddings: list) -> list:
     """
     search_params = {
         "metric_type": "L2",
-        "params": {"nprobe": 10}, "offset": 5
+        "params": {"nprobe": 10}
     }
     results = collection.search(
         data=[embeddings],
