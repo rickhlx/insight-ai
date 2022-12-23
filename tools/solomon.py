@@ -39,17 +39,18 @@ print(f"Does collection solomon exist in Milvus: {has}")
 # We're going to create a collection with 3 fields.
 
 fields = [
-    FieldSchema(name="id", dtype=DataType.INT64, is_primary=True, auto_id=False),
-    FieldSchema(name="title", dtype=DataType.VARCHAR, max_length=4096),
+    FieldSchema(name="id", dtype=DataType.INT64,
+                is_primary=True, auto_id=False),
+    FieldSchema(name="title", dtype=DataType.VARCHAR, max_length=512),
     FieldSchema(name="content", dtype=DataType.VARCHAR, max_length=4096),
     FieldSchema(name="tokens", dtype=DataType.INT64),
     FieldSchema(name="embeddings", dtype=DataType.FLOAT_VECTOR, dim=dim)
 ]
 
 schema = CollectionSchema(
-    fields, 
-    description = "Solomon is the best search for WT knowledge"
-    )
+    fields,
+    description="Solomon is the best search for WT knowledge"
+)
 
 print(fmt.format("Create collection `solomon`"))
 
@@ -61,9 +62,8 @@ solomon = Collection("solomon", schema)
 
 # create IVF_FLAT index for collection.
 index_params = {
-    'metric_type':'L2',
-    'index_type':"IVF_FLAT",
-    'params':{"nlist":2048}
+    'metric_type': 'L2',
+    'index_type': "IVF_FLAT",
+    'params': {"nlist": 1024}
 }
 solomon.create_index(field_name="embeddings", index_params=index_params)
-
