@@ -20,6 +20,10 @@ origins = [
     "http://10.114.200.143:8000",
     "http://localhost",
     "http://localhost:8000",
+    "http://solomon-dev.bethel.jw.org",
+    "http://solomon-dev.bethel.jw.org:8000",
+    "http://solomon-dev",
+    "http://solomon-dev:8000",
 ]
 
 app.add_middleware(

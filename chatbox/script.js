@@ -2,7 +2,7 @@ var d, h, m,
     i = 0;
 
 async function postQuestion(question) {
-  const response = await fetch('http://10.114.200.143:8000/question', {
+  const response = await fetch('http://solomon-dev:8000/question', {
     method: 'POST',
     mode: 'cors',
     headers: {"Content-type": "application/json"},
