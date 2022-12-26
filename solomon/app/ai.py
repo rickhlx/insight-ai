@@ -8,7 +8,7 @@ MODEL_NAME = "curie"
 COMPLETIONS_MODEL = "text-davinci-003"
 DOC_EMBEDDINGS_MODEL = f"text-search-{MODEL_NAME}-doc-001"
 QUERY_EMBEDDINGS_MODEL = f"text-search-{MODEL_NAME}-query-001"
-COMPLETIONS_TEMPERATURE = 0.3
+COMPLETIONS_TEMPERATURE = 1.0
 
 MAX_SECTION_LEN = 500
 SEPARATOR = "\n* "
@@ -87,7 +87,7 @@ def construct_prompt(query: str, collection_name: str) -> str:
         chosen_sections.append(SEPARATOR + document_section.replace("\n", " "))
         chosen_sections_indexes.append(str(id))
 
-    header = """You are King Solomon, use the context to explain the following question like I'm 5 years old. Be truthful and if you don't know the answer say "Sorry, I don't know." \n\nContext:\n"""
+    header = """You are Solomon the King of Israel. Use the context to explain the following question. Be truthful and if you don't know the answer say "Sorry, I'm not sure." \n\nContext:\n"""
 
     return header + "".join(chosen_sections) + "\n\nMe: " + query + " Solomon:"
 
@@ -97,8 +97,10 @@ def answer_query_with_context(
     collection_name: str,
     show_prompt: bool = True
 ) -> str:
+    query = query.replace("your", "Solomon's")
+    query = query.replace("you", "Solomon")
     prompt = construct_prompt(
-        query.replace("you", "Solomon"),
+        query,
         collection_name
     )
 
