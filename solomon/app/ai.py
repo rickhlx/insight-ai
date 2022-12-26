@@ -87,9 +87,9 @@ def construct_prompt(query: str, collection_name: str) -> str:
         chosen_sections.append(SEPARATOR + document_section.replace("\n", " "))
         chosen_sections_indexes.append(str(id))
 
-    header = """You are Solomon the King of Israel. Use the context to explain the following question. Be truthful and if you don't know the answer say "Sorry, I'm not sure." \n\nContext:\n"""
+    header = """You are King Solomon, use the context to explain the following question. Answer questions about Solomon in first person. Be truthful and if you don't know the answer say "Sorry, I don't know"\n\nContext:\n"""
 
-    return header + "".join(chosen_sections) + "\n\nMe: " + query + " Solomon:"
+    return header + "".join(chosen_sections) + "\n\nMe: Why did Jehovah get mad at Solomon? Solomon: Because I inclined my heart away from Jehovah Me: " + query + " Solomon: "
 
 
 def answer_query_with_context(
