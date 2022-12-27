@@ -64,13 +64,13 @@ def doc_embedding_from_string(
     if (string) not in embedding_cache.keys():
         embedding_cache[(string)] = get_doc_embedding(string)
         print('NOT FOUND')
-        time.sleep(4)
+        time.sleep(1)
         with open(embedding_cache_path, "wb") as embedding_cache_file:
             pickle.dump(embedding_cache, embedding_cache_file)
     return embedding_cache[(string)]
 
 
-df = pd.read_csv('insight-data/articles-solomon.csv')
+df = pd.read_csv('insight-data/articles-reduced.csv')
 df["id"] = df.index
 df = df.set_index(["id"])
 
