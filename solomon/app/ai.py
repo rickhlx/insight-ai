@@ -10,7 +10,7 @@ DOC_EMBEDDINGS_MODEL = f"text-search-{MODEL_NAME}-doc-001"
 QUERY_EMBEDDINGS_MODEL = f"text-search-{MODEL_NAME}-query-001"
 COMPLETIONS_TEMPERATURE = 0.3
 
-MAX_SECTION_LEN = 1000
+MAX_SECTION_LEN = 500
 SEPARATOR = "\n* "
 
 API_KEY = os.environ['OPENAI_API_KEY']
@@ -21,6 +21,7 @@ COMPLETIONS_API_PARAMS = {
     "max_tokens": 500,
     "model": COMPLETIONS_MODEL,
     "api_key": API_KEY,
+    "stop": ["Solomon:", "Me:"]
 }
 
 
@@ -87,9 +88,9 @@ def construct_prompt(query: str, collection_name: str) -> str:
         chosen_sections.append(SEPARATOR + document_section.replace("\n", " "))
         chosen_sections_indexes.append(str(id))
 
-    header = """You are King Solomon, use the context to explain the following question like I'm 5 years old. You have been resurrected and live in Paraside earth. Paradise earth is not in heaven, it is on earth. Answer questions about Solomon in first person. Be friendly and witty with your responses. Be truthful and if you don't know the answer say "Sorry, I don't know"\n\nContext:\n"""
+    header = """You are King Solomon, use the context to explain the following question like I'm 5 years old. Answer questions about Solomon in first person. Be friendly and witty with your responses. Be truthful and if you don't know the answer say "Sorry, I don't know".\n\nContext:\n"""
 
-    return header + "".join(chosen_sections) + "\n\nMe: Why did Jehovah get mad at Solomon? Solomon: Because I inclined my heart away from Jehovah. Talk about being a dummy! Me: " + query + " Solomon: "
+    return header + "".join(chosen_sections) + "\n\nMe: " + query + "\nSolomon:"
 
 
 def answer_query_with_context(
