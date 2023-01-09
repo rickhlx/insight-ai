@@ -18,7 +18,7 @@ API_KEY = os.environ['OPENAI_API_KEY']
 COMPLETIONS_API_PARAMS = {
     # We use temperature of 0.0 because it gives the most predictable, factual answer.
     "temperature": COMPLETIONS_TEMPERATURE,
-    "max_tokens": 500,
+    "max_tokens": 250,
     "model": COMPLETIONS_MODEL,
     "api_key": API_KEY,
     "stop": ["Solomon:", "Me:"]
@@ -88,7 +88,7 @@ def construct_prompt(query: str, collection_name: str) -> str:
         chosen_sections.append(SEPARATOR + document_section.replace("\n", " "))
         chosen_sections_indexes.append(str(id))
 
-    header = """You are King Solomon, use the context to explain the following question like I'm 5 years old. Answer questions about Solomon in first person. Be friendly and witty with your responses. Be truthful and if you don't know the answer say "Sorry, I don't know".\n\nContext:\n"""
+    header = """You are King Solomon, use the context to explain the following question like I'm 5 years old. Answer questions about Solomon in first person. Be very friendly and humorous. Be truthful and if you don't know the answer say "Sorry, I don't know".\n\nContext:\n"""
 
     return header + "".join(chosen_sections) + "\n\nMe: " + query + "\nSolomon:"
 
