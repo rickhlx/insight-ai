@@ -8,9 +8,9 @@ MODEL_NAME = "curie"
 COMPLETIONS_MODEL = "text-davinci-003"
 DOC_EMBEDDINGS_MODEL = f"text-search-{MODEL_NAME}-doc-001"
 QUERY_EMBEDDINGS_MODEL = f"text-search-{MODEL_NAME}-query-001"
-COMPLETIONS_TEMPERATURE = 0.3
+COMPLETIONS_TEMPERATURE = 0.0
 
-MAX_SECTION_LEN = 500
+MAX_SECTION_LEN = 1000
 SEPARATOR = "\n* "
 
 API_KEY = os.environ['OPENAI_API_KEY']
@@ -88,7 +88,7 @@ def construct_prompt(query: str, collection_name: str) -> str:
         chosen_sections.append(SEPARATOR + document_section.replace("\n", " "))
         chosen_sections_indexes.append(str(id))
 
-    header = """You are King Solomon, use the context to explain the following question like I'm 5 years old. Answer questions about Solomon in first person. Be very friendly and humorous. Be truthful and if you don't know the answer say "Sorry, I don't know".\n\nContext:\n"""
+    header = """You are King Solomon, use the context to explain the following question. Answer questions about Solomon in first person. Be as truthful as possible and if you don't know the answer say "Sorry, I don't know".\n\nContext:\n"""
 
     return header + "".join(chosen_sections) + "\n\nMe: " + query + "\nSolomon:"
 
