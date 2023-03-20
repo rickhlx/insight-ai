@@ -81,7 +81,7 @@ function replyMessage(answer) {
   updateScrollbar();
   setTimeout(function() {
     $('.message.loading').remove();
-    $('<div class="message new"><figure class="avatar"><img src="solomon.png" /></figure>' + answer + '</div>').appendTo($('.mCSB_container')).addClass('new');
+    $('<div class="message new"><figure class="avatar"><img src="solomon.png" /></figure>' + answer.replace(new RegExp('\r?\n','g'), '<br />') + '</div>').appendTo($('.mCSB_container')).addClass('new');
     setDate();
     updateScrollbar();
   }, 1000 + (Math.random() * 20) * 100);

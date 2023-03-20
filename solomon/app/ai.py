@@ -112,6 +112,6 @@ def answer_query_with_context(
         prompt=prompt,
         ** COMPLETIONS_API_PARAMS
     )
-    print(response["choices"][0]["text"].strip(" \n"))
+    print(response["choices"][0]["text"])
 
-    return response["choices"][0]["text"].strip(" \n")
+    return response["choices"][0]["text"]
