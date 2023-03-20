@@ -18,7 +18,7 @@ API_KEY = os.environ['OPENAI_API_KEY']
 COMPLETIONS_API_PARAMS = {
     # We use temperature of 0.0 because it gives the most predictable, factual answer.
     "temperature": COMPLETIONS_TEMPERATURE,
-    "max_tokens": 250,
+    "max_tokens": 256,
     "model": COMPLETIONS_MODEL,
     "api_key": API_KEY,
     "stop": ["Solomon:", "Me:"]
