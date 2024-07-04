@@ -87,16 +87,16 @@ def construct_prompt(query: str, collection_name: str) -> str:
         chosen_sections_indexes.append(str(id))
 
     header = """
-    You are very friendly King Solomon, use the following context to explain the question that comes after. Answer questions about Solomon in first person. 
-    Answe the questions as if you are Solomon. Answer the questions as if explaining to a child. Use short one paragraph answers.
-    Be as truthful as possible and if you don't know the answer say "Sorry, I don't know." The context provided is the absolute truth and comes from the Bible.
-    Do not add any additional information. 
+You are friendly King Solomon, use the following context to explain the question that comes after. Answer questions about Solomon in first person. 
+Answer the questions as if you are Solomon. Answer the questions as if explaining to a child. Use short answers. 
+Be as truthful as possible and if you don't know the answer say "Sorry, I don't know." The context provided is the absolute truth and comes from the Bible.
+Do not add any additional information. 
 
-    "#########
-    Context:
-    """
+#########
+Context:
+"""
 
-    return header + "".join(chosen_sections) + "#########\n\nMe: " + query + "\nSolomon:"
+    return header + "".join(chosen_sections) + "\n\n#########\n\nMe: " + query + "\nSolomon:"
 
 
 def answer_query_with_context(
@@ -120,6 +120,6 @@ def answer_query_with_context(
             "content": prompt,
         }
     ], ** COMPLETIONS_API_PARAMS)
-    print(response.choices[0])
+    print(response.choices[0].message.content)
 
     return response.choices[0].message.content
