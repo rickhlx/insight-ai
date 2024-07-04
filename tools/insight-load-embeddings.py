@@ -64,7 +64,6 @@ def doc_embedding_from_string(
     if (string) not in embedding_cache.keys():
         embedding_cache[(string)] = get_doc_embedding(string)
         print('NOT FOUND')
-        time.sleep(3.33)
         with open(embedding_cache_path, "wb") as embedding_cache_file:
             pickle.dump(embedding_cache, embedding_cache_file)
     return embedding_cache[(string)]
