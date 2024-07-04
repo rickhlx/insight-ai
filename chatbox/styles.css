@@ -108,11 +108,13 @@ Messages
   width: 100%;
 }
 .messages .messages-content {
-  position: absolute;
+  position: relative;
   top: 0;
   left: 0;
   height: 101%;
-  width: 100%;
+  width: 768px;
+  margin-left: auto;
+  margin-right: auto;
 }
 .messages .message {
   clear: both;
