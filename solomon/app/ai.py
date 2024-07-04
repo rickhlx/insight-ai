@@ -1,13 +1,14 @@
-import openai
+from openai import OpenAI
+
 from transformers import GPT2TokenizerFast
 import milvus
 import os
 
 
 MODEL_NAME = "curie"
-COMPLETIONS_MODEL = "text-davinci-003"
-DOC_EMBEDDINGS_MODEL = f"text-search-{MODEL_NAME}-doc-001"
-QUERY_EMBEDDINGS_MODEL = f"text-search-{MODEL_NAME}-query-001"
+COMPLETIONS_MODEL = "gpt-4o"
+DOC_EMBEDDINGS_MODEL = f"text-embedding-3-small"
+QUERY_EMBEDDINGS_MODEL = f"text-embedding-3-small"
 COMPLETIONS_TEMPERATURE = 0.0
 
 MAX_SECTION_LEN = 1000
@@ -15,12 +16,13 @@ SEPARATOR = "\n* "
 
 API_KEY = os.environ['OPENAI_API_KEY']
 
+client = OpenAI(api_key=API_KEY)
+
 COMPLETIONS_API_PARAMS = {
     # We use temperature of 0.0 because it gives the most predictable, factual answer.
     "temperature": COMPLETIONS_TEMPERATURE,
     "max_tokens": 256,
     "model": COMPLETIONS_MODEL,
-    "api_key": API_KEY,
     "stop": ["Solomon:", "Me:"]
 }
 
@@ -29,12 +31,8 @@ def get_embedding(text: str, model: str) -> list:
     """
     Get embeddings from the OpenAI API
     """
-    result = openai.Embedding.create(
-        model=model,
-        input=text,
-        api_key=API_KEY
-    )
-    return result["data"][0]["embedding"]
+    result = client.embeddings.create(model=model, input=text)
+    return result.data[0].embedding
 
 
 def get_doc_embedding(text: str) -> list:
@@ -108,10 +106,12 @@ def answer_query_with_context(
     if show_prompt:
         print(prompt)
 
-    response = openai.Completion.create(
-        prompt=prompt,
-        ** COMPLETIONS_API_PARAMS
-    )
-    print(response["choices"][0]["text"])
+    response = client.chat.completions.create(messages=[
+        {
+            "role": "user",
+            "content": prompt,
+        }
+    ], ** COMPLETIONS_API_PARAMS)
+    print(response.choices[0])
 
-    return response["choices"][0]["text"]
+    return response.choices[0].message.content

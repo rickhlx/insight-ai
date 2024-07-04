@@ -18,7 +18,7 @@ from pymilvus import (
 
 fmt = "\n=== {:30} ===\n"
 search_latency_fmt = "search latency = {:.4f}s"
-dim = 4096
+dim = 1536
 
 #################################################################################
 # 1. connect to Milvus

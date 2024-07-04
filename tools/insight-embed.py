@@ -1,5 +1,7 @@
 import pandas as pd
-import openai
+from openai import OpenAI
+
+client = OpenAI()
 import numpy as np
 import pickle
 from transformers import GPT2TokenizerFast
@@ -26,11 +28,9 @@ embedding_cache_path_to_save = "default.pkl"
 
 
 def get_embedding(text, model) -> list:
-    result = openai.Embedding.create(
-        model=model,
-        input=text
-    )
-    return result["data"][0]["embedding"]
+    result = client.embeddings.create(model=model,
+    input=text)
+    return result.data[0].embedding
 
 
 def get_doc_embedding(text) -> list:

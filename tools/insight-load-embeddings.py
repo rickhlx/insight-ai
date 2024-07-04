@@ -1,5 +1,7 @@
 import pandas as pd
-import openai
+from openai import OpenAI
+
+client = OpenAI()
 import numpy as np
 import pickle
 import csv
@@ -8,15 +10,15 @@ from pymilvus import (
     connections,
     utility,
     FieldSchema, CollectionSchema, DataType,
-    Collection,
+    Collection
 )
 
 fmt = "\n=== {:30} ===\n"
 
 MODEL_NAME = "curie"
 
-DOC_EMBEDDINGS_MODEL = f"text-search-{MODEL_NAME}-doc-001"
-QUERY_EMBEDDINGS_MODEL = f"text-search-{MODEL_NAME}-query-001"
+DOC_EMBEDDINGS_MODEL = f"text-embedding-3-small"
+QUERY_EMBEDDINGS_MODEL = f"text-embedding-3-small"
 
 print(fmt.format("start connecting to Milvus"))
 connections.connect("default", host="localhost", port="19530")
@@ -28,11 +30,9 @@ MODEL_NAME = "curie"
 
 
 def get_embedding(text, model) -> list:
-    result = openai.Embedding.create(
-        model=model,
-        input=text
-    )
-    return result["data"][0]["embedding"]
+    result = client.embeddings.create(model=model,
+    input=text)
+    return result.data[0].embedding
 
 
 def get_doc_embedding(text) -> list:
@@ -70,7 +70,7 @@ def doc_embedding_from_string(
     return embedding_cache[(string)]
 
 
-df = pd.read_csv('insight-data/articles.csv')
+df = pd.read_csv('insight-data/articles-reduced.csv')
 df["id"] = df.index
 df = df.set_index(["id"])
 
