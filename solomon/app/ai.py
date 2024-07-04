@@ -9,7 +9,7 @@ MODEL_NAME = "curie"
 COMPLETIONS_MODEL = "gpt-4o"
 DOC_EMBEDDINGS_MODEL = f"text-embedding-3-small"
 QUERY_EMBEDDINGS_MODEL = f"text-embedding-3-small"
-COMPLETIONS_TEMPERATURE = 0.0
+COMPLETIONS_TEMPERATURE = 1.0
 
 MAX_SECTION_LEN = 1000
 SEPARATOR = "\n* "
@@ -86,9 +86,17 @@ def construct_prompt(query: str, collection_name: str) -> str:
         chosen_sections.append(SEPARATOR + document_section.replace("\n", " "))
         chosen_sections_indexes.append(str(id))
 
-    header = """You are King Solomon, use the context to explain the following question. Answer questions about Solomon in first person. Be as truthful as possible and if you don't know the answer say "Sorry, I don't know".\n\nContext:\n"""
+    header = """
+    You are very friendly King Solomon, use the following context to explain the question that comes after. Answer questions about Solomon in first person. 
+    Answe the questions as if you are Solomon. Answer the questions as if explaining to a child. Use short one paragraph answers.
+    Be as truthful as possible and if you don't know the answer say "Sorry, I don't know." The context provided is the absolute truth and comes from the Bible.
+    Do not add any additional information. 
 
-    return header + "".join(chosen_sections) + "\n\nMe: " + query + "\nSolomon:"
+    "#########
+    Context:
+    """
+
+    return header + "".join(chosen_sections) + "#########\n\nMe: " + query + "\nSolomon:"
 
 
 def answer_query_with_context(
