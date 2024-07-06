@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { BotMessage, HumanMessage } from './messages';
+import { Message } from './messages';
 import { useState } from 'react';
 
 interface Message {
@@ -14,14 +14,6 @@ export default function Page() {
   let initialMessages: Message[] = [];
 
   const [messages, setMessages] = useState(initialMessages);
-
-  const messageList = messages.map((message, index) =>
-    message.type === 'bot' ? (
-      <BotMessage key={index} message={message.text} time={message.time} />
-    ) : (
-      <HumanMessage key={index} message={message.text} time={message.time} />
-    )
-  );
 
   function sendMessage(e: any) {
     const message = e.target.value;
@@ -47,11 +39,19 @@ export default function Page() {
         </div>
       </div>
       <div className="h-full flex flex-col py-5 w-2/4 mx-auto">
-        <BotMessage
+        <Message
+          type="bot"
           message="Hello, my name is King Solomon. How can I help you?"
           time={new Date().toLocaleTimeString().replace(/(.*)\D\d+/, '$1')}
         />
-        {messageList}
+        {messages.map((message, index) => (
+          <Message
+            type={message.type}
+            key={index}
+            message={message.text}
+            time={message.time}
+          />
+        ))}
       </div>
       <div className="flex flex-row bg-slate-700 p-2 h-24">
         <div>
