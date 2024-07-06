@@ -3,7 +3,9 @@ import os
 from supabase import create_client, Client
 
 import pandas as pd
-import openai
+from openai import OpenAI
+
+client = OpenAI()
 import numpy as np
 import pickle
 import csv
@@ -17,18 +19,13 @@ fmt = "\n=== {:30} ===\n"
 
 MODEL_NAME = "curie"
 
-DOC_EMBEDDINGS_MODEL = f"text-search-{MODEL_NAME}-doc-001"
-QUERY_EMBEDDINGS_MODEL = f"text-search-{MODEL_NAME}-query-001"
-
-MODEL_NAME = "curie"
-
+DOC_EMBEDDINGS_MODEL = f"text-embedding-3-small"
+QUERY_EMBEDDINGS_MODEL = f"text-embedding-3-small"
 
 def get_embedding(text, model) -> list:
-    result = openai.Embedding.create(
-        model=model,
-        input=text
-    )
-    return result["data"][0]["embedding"]
+    result = client.embeddings.create(model=model,
+    input=text)
+    return result.data[0].embedding
 
 
 def get_doc_embedding(text) -> list:
@@ -59,7 +56,7 @@ def doc_embedding_from_string(
     if (string) not in embedding_cache.keys():
         embedding_cache[(string)] = get_doc_embedding(string)
         print('NOT FOUND')
-        time.sleep(3.33)
+        # time.sleep()
         with open(embedding_cache_path, "wb") as embedding_cache_file:
             pickle.dump(embedding_cache, embedding_cache_file)
     return embedding_cache[(string)]
@@ -85,8 +82,8 @@ for idx, r in df.iterrows():
     # ]
     # print(content)
     # mr = collection.insert(data)
-    # print(r.title)
+    print(r.title)
     # print(mr)
     # break
-    data = supabase.table("entries").insert({"title": r.title, "body": content, "tokens": r.tokens, "embedding": doc_embedding_from_string(content, r.title)}).execute()
+    data = supabase.table("article_section").insert({"title": r.title, "body": content, "embedding": doc_embedding_from_string(content, r.title)}).execute()
     assert len(data.data) > 0
