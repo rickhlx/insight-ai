@@ -12,7 +12,7 @@ export default function Page() {
           <h2 className="text-slate-400 text-sm">@thewiseking</h2>
         </div>
       </div>
-      <div className="h-full flex flex-col p-5 w-2/4 mx-auto">
+      <div className="h-full flex flex-col py-5 w-2/4 mx-auto">
         <BotMessage message="Hello, my name is King Solomon. How can I help you?" />
         <HumanMessage message="Who are you?" />
       </div>
