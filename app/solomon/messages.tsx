@@ -5,9 +5,11 @@ import { motion } from 'framer-motion';
 
 export function BotMessage({
   message,
+  time,
   waiting,
 }: {
   message: string;
+  time: string;
   waiting?: boolean;
 }) {
   return (
@@ -23,13 +25,19 @@ export function BotMessage({
         <div className="bg-slate-300 h-fit px-5 py-2 rounded-full text-sm -mx-3 z-10">
           {message}
         </div>
-        <div className="text-xs ml-2 mt-1">6:22 pm</div>
+        <div className="text-xs ml-2 mt-1">{time}</div>
       </div>
     </motion.div>
   );
 }
 
-export function HumanMessage({ message }: { message: string }) {
+export function HumanMessage({
+  message,
+  time,
+}: {
+  message: string;
+  time: string;
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
@@ -40,7 +48,7 @@ export function HumanMessage({ message }: { message: string }) {
         <div className="bg-slate-300 h-fit px-5 py-2 rounded-full text-sm -mx-3 z-10 ">
           {message}
         </div>
-        <div className="text-xs mt-1">6:22 pm</div>
+        <div className="text-xs mt-1">{time}</div>
       </div>
     </motion.div>
   );
