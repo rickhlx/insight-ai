@@ -16,13 +16,13 @@ export default function Page() {
         <BotMessage message="Hello, my name is King Solomon. How can I help you?" />
         <HumanMessage message="Who are you?" />
       </div>
-      <div className="flex flex-row bg-slate-700 p-2 h-22">
+      <div className="flex flex-row bg-slate-700 p-2 h-24">
         <div>
           <input
             type=""
             name="message"
             id="message"
-            className="block w-full h-full border-0 py-1.5 placeholder:text-gray-400 text-white bg-slate-700 hover:border-slate-700"
+            className="block w-full h-full border-0 pl-10 text-lg placeholder:text-gray-400 text-white bg-slate-700 hover:border-slate-700"
             placeholder="Your message here..."
           />
         </div>
