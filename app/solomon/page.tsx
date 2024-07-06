@@ -12,10 +12,9 @@ export default function Page() {
           <h2 className="text-slate-400 text-sm">@thewiseking</h2>
         </div>
       </div>
-      <div className="">
-        <div className="">
-          <Message />
-        </div>
+      <div className="h-full flex flex-col p-5 w-2/4 mx-auto">
+        <BotMessage message="Hello, my name is King Solomon. How can I help you?" />
+        <HumanMessage message="Who are you?" />
       </div>
       <div className="flex flex-row bg-slate-700 p-2 h-22">
         <div>
@@ -32,13 +31,31 @@ export default function Page() {
   );
 }
 
-function Message() {
+function BotMessage({ message }: { message: string }) {
   return (
-    <div className="">
-      <figure className="mr-5 rounded-full overflow-hidden border-white border-2">
+    <div className="flex">
+      <figure className="rounded-full overflow-hidden border-white border-2 z-20">
         <Image width={60} height={60} alt="King Solomon" src="/solomon.png" />
       </figure>
-      Hello
+      <div className="flex flex-col">
+        <div className="bg-slate-300 h-fit px-5 py-2 rounded-full text-sm -mx-3 z-10">
+          {message}
+        </div>
+        <div className="text-xs ml-2 mt-1">6:22 pm</div>
+      </div>
+    </div>
+  );
+}
+
+function HumanMessage({ message }: { message: string }) {
+  return (
+    <div className="flex flex-row-reverse">
+      <div className="flex flex-col">
+        <div className="bg-slate-300 h-fit px-5 py-2 rounded-full text-sm -mx-3 z-10 ">
+          {message}
+        </div>
+        <div className="text-xs mt-1">6:22 pm</div>
+      </div>
     </div>
   );
 }
