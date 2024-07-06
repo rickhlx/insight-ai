@@ -17,8 +17,9 @@ export default function Page() {
 
   function sendMessage(e: any) {
     const message = e.target.value;
+
     if (message === '') return;
-    console.log(message);
+
     const newMessage: Message = {
       type: 'human',
       text: message,
@@ -38,7 +39,7 @@ export default function Page() {
           <h2 className="text-slate-400 text-sm">@thewiseking</h2>
         </div>
       </div>
-      <div className="h-full flex flex-col py-5 w-2/4 mx-auto">
+      <div className="h-full flex flex-col py-5 mx-auto max-w-screen-md">
         <Message
           type="bot"
           message="Hello, my name is King Solomon. How can I help you?"
