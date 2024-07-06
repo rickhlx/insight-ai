@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { BotMessage, HumanMessage } from './messages';
 
 export default function Page() {
   return (
@@ -26,35 +27,6 @@ export default function Page() {
             placeholder="Your message here..."
           />
         </div>
-      </div>
-    </div>
-  );
-}
-
-function BotMessage({ message }: { message: string }) {
-  return (
-    <div className="flex">
-      <figure className="rounded-full overflow-hidden border-white border-2 z-20">
-        <Image width={60} height={60} alt="King Solomon" src="/solomon.png" />
-      </figure>
-      <div className="flex flex-col">
-        <div className="bg-slate-300 h-fit px-5 py-2 rounded-full text-sm -mx-3 z-10">
-          {message}
-        </div>
-        <div className="text-xs ml-2 mt-1">6:22 pm</div>
-      </div>
-    </div>
-  );
-}
-
-function HumanMessage({ message }: { message: string }) {
-  return (
-    <div className="flex flex-row-reverse">
-      <div className="flex flex-col">
-        <div className="bg-slate-300 h-fit px-5 py-2 rounded-full text-sm -mx-3 z-10 ">
-          {message}
-        </div>
-        <div className="text-xs mt-1">6:22 pm</div>
       </div>
     </div>
   );
