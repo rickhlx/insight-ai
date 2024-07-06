@@ -15,7 +15,6 @@ export default function Page() {
       </div>
       <div className="h-full flex flex-col py-5 w-2/4 mx-auto">
         <BotMessage message="Hello, my name is King Solomon. How can I help you?" />
-        <HumanMessage message="Who are you?" />
       </div>
       <div className="flex flex-row bg-slate-700 p-2 h-24">
         <div>
