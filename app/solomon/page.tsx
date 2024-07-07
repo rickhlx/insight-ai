@@ -16,7 +16,7 @@ export default function Page() {
 
   const [messages, setMessages] = useState(initialMessages);
 
-  function sendMessage(e: any) {
+  async function sendMessage(e: any) {
     const message = e.target.value;
 
     if (message === '') return;
@@ -27,15 +27,16 @@ export default function Page() {
       time: new Date().toLocaleTimeString().replace(/(.*)\D\d+/, '$1'),
     };
 
-    const botResponse = generateBotResponse(message);
+    setMessages([...messages, newMessage]);
+
+    const botResponse = await generateBotResponse(message);
 
     const botMessage: Message = {
       type: 'bot',
-      text: botResponse,
+      text: botResponse!,
       time: new Date().toLocaleTimeString().replace(/(.*)\D\d+/, '$1'),
     };
 
-    setMessages([...messages, newMessage]);
     setMessages([...messages, botMessage]);
   }
 
