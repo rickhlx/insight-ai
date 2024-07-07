@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { Message } from './messages';
 import { useState } from 'react';
+import { generateBotResponse } from './bot';
 
 interface Message {
   type: 'bot' | 'human';
@@ -25,6 +26,7 @@ export default function Page() {
       text: message,
       time: new Date().toLocaleTimeString().replace(/(.*)\D\d+/, '$1'),
     };
+    generateBotResponse(message);
     setMessages([...messages, newMessage]);
   }
 
