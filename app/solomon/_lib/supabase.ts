@@ -2,9 +2,16 @@
 
 import { createClient } from "@supabase/supabase-js"
 
+interface ArticleSection {
+  id: number,
+  title: string,
+  body: string,
+  similarity: number,
+}
+
 const supabase = createClient('https://weixlqfshaayjlojnpvl.supabase.co', process.env.SUPABASE_ANON_KEY!)
 
-export async function searchArticleSections(embedding: any) {
+export async function searchArticleSections(embedding: any): Promise<{ matchError: any; articleSections: ArticleSection[] }> {
      const { error: matchError, data: articleSections } = await supabase.rpc(
         'match_article_sections',
         {
