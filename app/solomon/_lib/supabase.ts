@@ -2,7 +2,7 @@
 
 import { createClient } from "@supabase/supabase-js"
 
-const supabase = createClient('https://weixlqfshaayjlojnpvl.supabase.co', process.env.SUPABASE_ANON_KEY)
+const supabase = createClient('https://weixlqfshaayjlojnpvl.supabase.co', process.env.SUPABASE_ANON_KEY!)
 
 export async function searchArticleSections(embedding: any) {
      const { error: matchError, data: articleSections } = await supabase.rpc(

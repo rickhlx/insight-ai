@@ -1,9 +1,9 @@
 'use client';
 
 import Image from 'next/image';
-import { Message } from './messages';
+import { Message } from './_components/messages';
 import { useState } from 'react';
-import { generateBotResponse } from './bot';
+import { generateBotResponse } from './_lib/bot';
 
 interface Message {
   type: 'bot' | 'human';
@@ -26,8 +26,17 @@ export default function Page() {
       text: message,
       time: new Date().toLocaleTimeString().replace(/(.*)\D\d+/, '$1'),
     };
-    generateBotResponse(message);
+
+    const botResponse = generateBotResponse(message);
+
+    const botMessage: Message = {
+      type: 'bot',
+      text: botResponse,
+      time: new Date().toLocaleTimeString().replace(/(.*)\D\d+/, '$1'),
+    };
+
     setMessages([...messages, newMessage]);
+    setMessages([...messages, botMessage]);
   }
 
   return (
