@@ -1,5 +1,5 @@
-import { embeddingResponse, generateChatResponse } from './openai';
-import { searchArticleSections } from './supabase';
+import { embeddingResponse, generateChatResponse } from '@/lib/openai';
+import { searchArticleSections } from '@/lib/supabase';
 
 export async function generateBotResponse(message: string) {
     const resp = await embeddingResponse(message);

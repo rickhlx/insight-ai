@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Message } from './_components/messages';
+import { Message } from '@/components/messages';
 import { useState } from 'react';
 import { generateBotResponse } from './_lib/bot';
 
