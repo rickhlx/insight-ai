@@ -3,10 +3,9 @@
 import Image from 'next/image';
 import { Message } from '@/components/messages';
 import { useState } from 'react';
-import { generateBotResponse } from './_lib/bot';
 
 interface Message {
-  type: 'bot' | 'human';
+  role: 'assistant' | 'user';
   text: string;
   time: string;
 }
@@ -21,23 +20,28 @@ export default function Page() {
 
     if (message === '') return;
 
-    const newMessage: Message = {
-      type: 'human',
+    const newUserMessage: Message = {
+      role: 'user',
       text: message,
       time: new Date().toLocaleTimeString().replace(/(.*)\D\d+/, '$1'),
     };
 
-    setMessages([...messages, newMessage]);
+    setMessages((m) => [...messages, newUserMessage]);
 
-    const botResponse = await generateBotResponse(message);
+    const botResponse = await fetch('/api/chat', {
+      method: 'POST',
+      body: JSON.stringify({ messages: [...messages, newUserMessage] }),
+    });
 
-    const botMessage: Message = {
-      type: 'bot',
-      text: botResponse!,
+    const { body } = await botResponse.json();
+
+    const newBotMessage: Message = {
+      role: 'assistant',
+      text: body,
       time: new Date().toLocaleTimeString().replace(/(.*)\D\d+/, '$1'),
     };
 
-    setMessages([...messages, botMessage]);
+    setMessages((m) => [...messages, newBotMessage]);
   }
 
   return (
@@ -53,13 +57,13 @@ export default function Page() {
       </div>
       <div className="h-full flex flex-col py-5 mx-auto max-w-screen-md">
         <Message
-          type="bot"
+          role="assistant"
           message="Hello, my name is King Solomon. How can I help you?"
           time={new Date().toLocaleTimeString().replace(/(.*)\D\d+/, '$1')}
         />
         {messages.map((message, index) => (
           <Message
-            type={message.type}
+            role={message.role}
             key={index}
             message={message.text}
             time={message.time}
