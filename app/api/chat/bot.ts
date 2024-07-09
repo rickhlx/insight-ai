@@ -1,7 +1,7 @@
-import { embeddingResponse, generateChatResponse } from '@/lib/openai';
-import { searchArticleSections } from '@/lib/supabase';
+import { embeddingResponse } from '@/lib/openai'
+import { searchArticleSections } from '@/lib/supabase/db';
 
-export async function generateBotResponse(message: string) {
+export async function generatePrompt(message: string) {
     const resp = await embeddingResponse(message);
     const search = await searchArticleSections(resp);
 
@@ -19,7 +19,6 @@ export async function generateBotResponse(message: string) {
     """
     `
 
-    const chatResponse = await generateChatResponse(prompt);
-    return chatResponse
+    return prompt
   }
   
