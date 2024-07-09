@@ -19,6 +19,5 @@ export async function searchArticleSections(embedding: any): Promise<{ matchErro
          min_content_length: 50,
        }
      )
-     console.log(articleSections)
      return { matchError, articleSections }
 }
