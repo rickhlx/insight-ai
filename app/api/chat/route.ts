@@ -1,6 +1,8 @@
 import { generateChatResponse } from "@/lib/openai";
 import { generatePrompt } from "./bot";
 
+export const runtime = 'edge';
+
 export async function POST(req: Request) {
   const { messages } = await req.json()
 
