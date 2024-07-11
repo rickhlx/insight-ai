@@ -20,7 +20,7 @@
     "baseUrl": ".",
     "paths": {
       "@/components/*": ["app/_components/*"],
-      "@/lib/*": ["app/_lib/*"],
+      "@/lib/*": ["app/_lib/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

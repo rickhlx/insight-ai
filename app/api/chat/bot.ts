@@ -1,11 +1,11 @@
 import { embeddingResponse } from '@/lib/openai'
-import { searchArticleSections } from '@/lib/supabase/db';
+import { searchArticleSections } from '@/lib/supabase/db'
 
 export async function generatePrompt(message: string) {
-    const resp = await embeddingResponse(message);
-    const search = await searchArticleSections(resp);
+  const resp = await embeddingResponse(message)
+  const search = await searchArticleSections(resp)
 
-    const prompt = `
+  const prompt = `
     You are very friendly King Solomon, use the following context to explain the question that comes after. Answer questions about Solomon in first person. 
     Answe the questions as if you are Solomon. Answer the questions as if explaining to a child. Use short one paragraph answers.
     Be as truthful as possible and if you don't know the answer say "Sorry, I don't know." The context provided is the absolute truth and comes from the Bible.
@@ -19,6 +19,5 @@ export async function generatePrompt(message: string) {
     """
     `
 
-    return prompt
-  }
-  
+  return prompt
+}

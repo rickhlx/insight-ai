@@ -1,15 +1,15 @@
-import Image from 'next/image';
-import { motion } from 'framer-motion';
+import Image from 'next/image'
+import { motion } from 'framer-motion'
 
 export function Message({
   message,
   time,
   role,
 }: {
-  message: string;
-  time: string;
-  waiting?: boolean;
-  role: 'assistant' | 'user';
+  message: string
+  time: string
+  waiting?: boolean
+  role: 'assistant' | 'user'
 }) {
   return (
     <motion.div
@@ -20,18 +20,18 @@ export function Message({
       }
     >
       {role === 'assistant' && (
-        <figure className="rounded-full overflow-hidden border-white border-2 z-20">
-          <Image width={60} height={60} alt="King Solomon" src="/solomon.png" />
+        <figure className='z-20 overflow-hidden rounded-full border-2 border-white'>
+          <Image width={60} height={60} alt='King Solomon' src='/solomon.png' />
         </figure>
       )}
-      <div className="">
+      <div className=''>
         <div
           className={
-            'bg-slate-300 px-5 py-2 rounded-full z-10' +
+            'z-10 rounded-full bg-slate-300 px-5 py-2' +
             (role == 'assistant' ? ' -ml-3' : '')
           }
         >
-          <p className="text-pretty text-sm break-words whitespace-pre-wrap">
+          <p className='whitespace-pre-wrap text-pretty break-words text-sm'>
             {message}
           </p>
         </div>
@@ -40,5 +40,5 @@ export function Message({
         </div>
       </div>
     </motion.div>
-  );
+  )
 }
