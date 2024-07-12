@@ -1,19 +1,20 @@
-import Image from 'next/image'
 import { MessagePanel } from './message-panel'
 
-export default function Page() {
+export default function ChatPage() {
   return (
-    <div className='flex h-screen flex-col justify-between'>
-      <div className='h-22 flex w-full flex-row bg-slate-700 px-5 py-3'>
-        <figure className='mr-5 overflow-hidden rounded-full border-2 border-white'>
-          <Image width={60} height={60} alt='King Solomon' src='/solomon.png' />
-        </figure>
-        <div className='my-auto flex flex-col'>
-          <h1 className='uppercase text-white'>King Solomon</h1>
-          <h2 className='text-sm text-slate-400'>@thewiseking</h2>
+    <main>
+      <header className='flex bg-slate-700 px-2 py-4 sm:px-6 lg:px-8'>
+        <div className='mx-3 h-20 w-20 overflow-hidden rounded-full border-2'>
+          <img className='size-full' alt='King Solomon' src='/solomon.png' />
         </div>
-      </div>
+        <div className='my-auto flex flex-col'>
+          <h1 className='text-xl font-medium uppercase text-slate-100'>
+            King Solomon
+          </h1>
+          <h2 className='text-sm text-slate-300'>@thewiseking</h2>
+        </div>
+      </header>
       <MessagePanel />
-    </div>
+    </main>
   )
 }
