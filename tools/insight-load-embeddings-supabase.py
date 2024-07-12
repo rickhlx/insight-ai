@@ -62,7 +62,7 @@ def doc_embedding_from_string(
     return embedding_cache[(string)]
 
 
-df = pd.read_csv('insight-data/articles.csv')
+df = pd.read_csv('insight-data/articles-reduced.csv')
 df["id"] = df.index
 df = df.set_index(["id"])
 
