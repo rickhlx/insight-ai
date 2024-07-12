@@ -1,5 +1,5 @@
 -- Enable pgvector extension
-create extension if not exists vector with schema public;
+create extension if not exists "vector" with schema "extensions";
 
 -- Stores the actual embeddings with some metadata
 create table "public"."article_section" (
