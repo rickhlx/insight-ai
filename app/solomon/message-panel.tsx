@@ -1,7 +1,8 @@
 'use client'
 
 import { Message } from '@/components/messages'
-import { useState } from 'react'
+import { useState, useEffect, useRef, KeyboardEvent } from 'react'
+import TextareaAutosize from 'react-textarea-autosize'
 
 interface Message {
   role: 'assistant' | 'user'
@@ -10,13 +11,27 @@ interface Message {
 }
 
 export function MessagePanel() {
-  let initialMessages: Message[] = []
+  const [message, setMessage] = useState('')
 
+  let initialMessages: Message[] = []
   const [messages, setMessages] = useState(initialMessages)
 
-  async function sendMessage(e: any) {
-    const message = e.target.value
+  const chatEndRef = useRef<HTMLDivElement | null>(null)
 
+  useEffect(() => {
+    if (chatEndRef.current) {
+      chatEndRef.current.scrollIntoView({ behavior: 'smooth' })
+    }
+  }, [messages])
+
+  function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault()
+      handleSend()
+    }
+  }
+
+  async function handleSend() {
     if (message === '') return
 
     const newUserMessage: Message = {
@@ -25,7 +40,9 @@ export function MessagePanel() {
       time: new Date().toLocaleTimeString().replace(/(.*)\D\d+/, '$1'),
     }
 
-    setMessages((m) => [...messages, newUserMessage])
+    setMessages([...messages, newUserMessage])
+
+    setMessage('')
 
     const botResponse = await fetch('/api/chat', {
       method: 'POST',
@@ -40,12 +57,12 @@ export function MessagePanel() {
       time: new Date().toLocaleTimeString().replace(/(.*)\D\d+/, '$1'),
     }
 
-    setMessages((m) => [...messages, newBotMessage])
+    setMessages((messages) => [...messages, newBotMessage])
   }
 
   return (
-    <>
-      <div className='mx-auto flex h-full max-w-screen-md flex-col py-5'>
+    <main className='flex-grow overflow-auto p-4'>
+      <div className='mb-24 space-y-4'>
         <Message
           role='assistant'
           message='Hello, my name is King Solomon. How can I help you?'
@@ -60,16 +77,26 @@ export function MessagePanel() {
           />
         ))}
       </div>
-      <div className='flex h-24 flex-row bg-slate-700 p-2'>
-        <input
-          type=''
-          name='message'
-          id='message'
-          className='block h-full w-full border-0 bg-slate-700 pl-10 text-lg text-white placeholder:text-gray-400 hover:border-slate-700'
-          placeholder='Your message here...'
-          onKeyDown={(e) => (e.keyCode === 13 ? sendMessage(e) : null)}
-        />
-      </div>
-    </>
+      <div ref={chatEndRef} />
+      <footer className='h-22 fixed bottom-0 left-0 w-full bg-slate-600 p-4'>
+        <div className='flex items-center'>
+          <TextareaAutosize
+            id='messageInput'
+            className='flex-grow resize-none rounded-lg border-none bg-slate-600 p-2 text-lg text-white outline-none focus:border-none focus-visible:border-none'
+            placeholder='Your message...'
+            rows={1}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            onKeyDown={handleKeyDown}
+          ></TextareaAutosize>
+          <button
+            className='ml-2 rounded-lg bg-slate-700 p-2 text-white'
+            onClick={handleSend}
+          >
+            Send
+          </button>
+        </div>
+      </footer>
+    </main>
   )
 }

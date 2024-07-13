@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import { motion } from 'framer-motion'
 
 export function Message({
@@ -15,29 +14,33 @@ export function Message({
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
-      className={
-        'mb-3 flex' + (role === 'assistant' ? ' flex-row' : ' flex-row-reverse')
-      }
+      className={'mb-2 w-3/4' + (role === 'assistant' ? '' : ' ml-auto')}
     >
-      {role === 'assistant' && (
-        <figure className='z-20 overflow-hidden rounded-full border-2 border-white'>
-          <Image width={60} height={60} alt='King Solomon' src='/solomon.png' />
-        </figure>
-      )}
-      <div className=''>
+      <div className='flex'>
+        {role === 'assistant' && (
+          <img
+            className='h-10 w-10 self-end rounded-full'
+            alt='King Solomon'
+            src='/solomon.png'
+          />
+        )}
         <div
           className={
-            'z-10 rounded-full bg-slate-300 px-5 py-2' +
-            (role == 'assistant' ? ' -ml-3' : '')
+            '-z-10 rounded-xl bg-slate-300 px-5 py-2' +
+            (role == 'assistant' ? ' -ml-2' : ' ml-auto')
           }
         >
           <p className='whitespace-pre-wrap text-pretty break-words text-sm'>
             {message}
           </p>
         </div>
-        <div className={'text-xs' + (role == 'assistant' ? ' text-end' : '')}>
-          {time}
-        </div>
+      </div>
+      <div
+        className={
+          'text-xs' + (role == 'assistant' ? ' ml-10 text-start' : ' text-end')
+        }
+      >
+        {time}
       </div>
     </motion.div>
   )
