@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef, KeyboardEvent } from 'react'
+import { useState, useEffect, useRef, KeyboardEvent, ChangeEvent } from 'react'
 
 import { Message } from '@/components/messages'
 import { MessageType } from '@/lib/types'
@@ -20,6 +20,13 @@ export function MessagePanel() {
       chatEndRef.current.scrollIntoView({ behavior: 'smooth' })
     }
   }, [messages])
+
+  const handleChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
+    setMessage(event.target.value)
+    if (chatEndRef.current) {
+      chatEndRef.current.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
 
   function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (event.key === 'Enter' && !event.shiftKey) {
@@ -83,7 +90,7 @@ export function MessagePanel() {
             placeholder='Your message...'
             rows={1}
             value={message}
-            onChange={(e) => setMessage(e.target.value)}
+            onChange={handleChange}
             onKeyDown={handleKeyDown}
           ></TextareaAutosize>
           <button
