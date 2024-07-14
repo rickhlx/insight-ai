@@ -1,19 +1,16 @@
 'use client'
 
-import { Message } from '@/components/messages'
 import { useState, useEffect, useRef, KeyboardEvent } from 'react'
-import TextareaAutosize from 'react-textarea-autosize'
 
-interface Message {
-  role: 'assistant' | 'user'
-  text: string
-  time: string
-}
+import { Message } from '@/components/messages'
+import { MessageType } from '@/lib/types'
+
+import TextareaAutosize from 'react-textarea-autosize'
 
 export function MessagePanel() {
   const [message, setMessage] = useState('')
 
-  let initialMessages: Message[] = []
+  let initialMessages: MessageType[] = []
   const [messages, setMessages] = useState(initialMessages)
 
   const chatEndRef = useRef<HTMLDivElement | null>(null)
@@ -34,7 +31,7 @@ export function MessagePanel() {
   async function handleSend() {
     if (message === '') return
 
-    const newUserMessage: Message = {
+    const newUserMessage: MessageType = {
       role: 'user',
       text: message,
       time: new Date().toLocaleTimeString().replace(/(.*)\D\d+/, '$1'),
@@ -51,7 +48,7 @@ export function MessagePanel() {
 
     const { body } = await botResponse.json()
 
-    const newBotMessage: Message = {
+    const newBotMessage: MessageType = {
       role: 'assistant',
       text: body,
       time: new Date().toLocaleTimeString().replace(/(.*)\D\d+/, '$1'),
