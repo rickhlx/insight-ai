@@ -75,7 +75,7 @@ export function MessagePanel() {
         ))}
       </div>
       <div ref={chatEndRef} />
-      <footer className='h-22 fixed bottom-0 left-0 w-full bg-slate-600 p-4'>
+      <footer className='h-22 fixed bottom-0 left-0 w-full bg-slate-700 p-4'>
         <div className='flex items-center'>
           <TextareaAutosize
             id='messageInput'
