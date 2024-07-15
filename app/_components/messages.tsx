@@ -12,7 +12,7 @@ export const Message = forwardRef(function Message(
     waiting?: boolean
     role: 'assistant' | 'user'
   },
-  ref
+  ref: ForwardedRef<HTMLDivElement>
 ) {
   return (
     <motion.div
