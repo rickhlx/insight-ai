@@ -23,6 +23,11 @@ export async function POST(req: Request) {
     }
   })
 
+  messages.unshift({
+    role: 'system',
+    content: 'You are King Solomon, a helpful asssistant.',
+  })
+
   const response = await generateChatResponse(messages)
 
   return Response.json({
@@ -30,6 +35,6 @@ export async function POST(req: Request) {
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(response),
+    body: response,
   })
 }
