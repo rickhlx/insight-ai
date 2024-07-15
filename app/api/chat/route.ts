@@ -105,5 +105,8 @@ async function searchContext(keywords: string) {
   const resp = await embeddingResponse(keywords)
   const search = await searchArticleSections(resp)
 
-  return search.articleSections.map((article) => article.body).join('\n')
+  const sections = `"""
+${search.articleSections.map((article) => article.body).join('\n"""\n')}
+"""`
+  return sections
 }
