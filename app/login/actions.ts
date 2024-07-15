@@ -16,9 +16,9 @@ export async function signInWithEmail(formData: FormData) {
   })
 
   if (error) {
-    redirect('/error')
+    redirect('/')
   }
 
   revalidatePath('/', 'layout')
-  redirect('/solomon')
+  redirect('/')
 }
