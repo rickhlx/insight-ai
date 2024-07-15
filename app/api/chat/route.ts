@@ -1,20 +1,14 @@
-import { generateChatResponse } from '@/lib/openai'
-import { generatePrompt } from './bot'
+import OpenAI from 'openai'
+import { embeddingResponse } from '@/lib/openai'
+import { searchArticleSections } from '@/lib/supabase/db'
+import oneline from 'oneline'
+
+const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
 
 export const runtime = 'edge'
 
 export async function POST(req: Request) {
   const { messages } = await req.json()
-
-  const lastMessage = messages.pop()
-
-  const prompt = await generatePrompt(lastMessage.text)
-
-  messages.push({
-    role: lastMessage.role,
-    text: prompt,
-    time: lastMessage.time,
-  })
 
   messages.forEach((message: any, index: number) => {
     messages[index] = {
@@ -25,16 +19,91 @@ export async function POST(req: Request) {
 
   messages.unshift({
     role: 'system',
-    content: 'You are King Solomon, a helpful asssistant.',
+    content: oneline`
+      You are very friendly King Solomon. Answer questions about Solomon in first person. 
+      Answer the questions as if you are Solomon. Answer the questions as if explaining to a child.
+      Always use functions to perform searches whenever a question is asked.
+      Only use the information from the functions and do not add any additional information.
+      Be as truthful as possible and if you don't know the answer say "Sorry, I don't know." 
+      The context provided is the absolute truth and comes from the Bible.
+      Don't greet me when answering questions.
+    `,
   })
 
-  const response = await generateChatResponse(messages)
+  const response = await openai.chat.completions.create({
+    model: 'gpt-4o',
+    messages: messages,
+    tools: tools,
+    tool_choice: 'auto',
+  })
+  const responseMessage = response.choices[0].message
+  const toolCalls = responseMessage.tool_calls
 
-  return Response.json({
-    status: 200,
-    headers: {
-      'Content-Type': 'application/json',
+  if (response.choices[0].message.tool_calls) {
+    const availableFunctions = {
+      search: searchContext,
+    }
+    messages.push(responseMessage)
+    for (const toolCall of toolCalls!) {
+      const functionName = toolCall.function.name
+      const functionToCall = searchContext
+      const functionArgs = JSON.parse(toolCall.function.arguments)
+      const functionResponse = functionToCall(functionArgs.query)
+      messages.push({
+        tool_call_id: toolCall.id,
+        role: 'tool',
+        name: functionName,
+        content: await functionResponse,
+      })
+    }
+
+    const secondResponse = await openai.chat.completions.create({
+      model: 'gpt-4o',
+      messages: messages,
+    })
+    return Response.json({
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: secondResponse.choices[0].message.content,
+    })
+  } else {
+    console.log(messages)
+    return Response.json({
+      status: 200,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: response.choices[0].message.content,
+    })
+  }
+}
+
+const tools: any = [
+  {
+    type: 'function',
+    function: {
+      name: 'search',
+      description: 'Search for more information from verified sources.',
+      parameters: {
+        type: 'object',
+        properties: {
+          query: {
+            type: 'string',
+            description:
+              'Query for more information to ask from verified sources, e.g How did Jesus die?',
+          },
+        },
+        required: ['query'],
+      },
     },
-    body: response,
-  })
+  },
+]
+
+async function searchContext(keywords: string) {
+  const resp = await embeddingResponse(keywords)
+  const search = await searchArticleSections(resp)
+
+  return search.articleSections.map((article) => article.body).join('\n')
 }
