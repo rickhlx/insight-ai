@@ -46,7 +46,8 @@ export async function POST(req: Request) {
     messages.push(responseMessage)
     for (const toolCall of toolCalls!) {
       const functionName = toolCall.function.name
-      const functionToCall = searchContext
+      const functionToCall =
+        availableFunctions[functionName as keyof typeof availableFunctions]
       const functionArgs = JSON.parse(toolCall.function.arguments)
       const functionResponse = functionToCall(functionArgs.query)
       messages.push({
