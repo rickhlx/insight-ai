@@ -1,4 +1,4 @@
-import { MessagePanel } from './message-panel'
+import { MessagePanel } from '@/components/message-panel'
 
 export default function ChatPage() {
   return (
