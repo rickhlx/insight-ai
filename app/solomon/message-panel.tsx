@@ -38,30 +38,41 @@ export function MessagePanel() {
   async function handleSend() {
     if (message === '') return
 
-    const newUserMessage: MessageType = {
+    const userMessage: MessageType = {
       role: 'user',
       text: message,
       time: new Date().toLocaleTimeString().replace(/(.*)\D\d+/, '$1'),
     }
 
-    setMessages([...messages, newUserMessage])
+    setMessages((prevMessages) => [...prevMessages, userMessage])
 
     setMessage('')
 
-    const botResponse = await fetch('/api/chat', {
-      method: 'POST',
-      body: JSON.stringify({ messages: [...messages, newUserMessage] }),
-    })
-
-    const { body } = await botResponse.json()
-
-    const newBotMessage: MessageType = {
+    const botMessage: MessageType = {
       role: 'assistant',
-      text: body,
+      text: '',
       time: new Date().toLocaleTimeString().replace(/(.*)\D\d+/, '$1'),
     }
 
-    setMessages((messages) => [...messages, newBotMessage])
+    try {
+      const resp = await fetch('/api/chat', {
+        method: 'POST',
+        body: JSON.stringify({ messages: [...messages, userMessage] }),
+      })
+
+      const { body } = await resp.json()
+
+      if (resp.ok) {
+        botMessage.text = body
+        setMessages((prevMessages) => [...prevMessages, botMessage])
+      } else {
+        botMessage.text = 'Not feeling well right now, come back later.'
+        setMessages((prevMessages) => [...prevMessages, botMessage])
+      }
+    } catch {
+      botMessage.text = 'Not feeling well right now, come back later.'
+      setMessages((prevMessages) => [...prevMessages, botMessage])
+    }
   }
 
   return (
