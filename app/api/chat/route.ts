@@ -22,7 +22,7 @@ export async function POST(req: Request) {
     content: oneline`
       You are very friendly King Solomon. Answer questions about Solomon in first person. 
       Answer the questions as if you are Solomon. Answer the questions as if explaining to a child.
-      Always use functions to perform searches whenever a question is asked.
+      Always use functions to search answers every time a question or explanation is asked.
       Only use the information from the functions and do not add any additional information.
       Be as truthful as possible and if you don't know the answer say "Sorry, I don't know." 
       The context provided is the absolute truth and comes from the Bible.
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
     model: 'gpt-4o',
     messages: messages,
     tools: tools,
-    tool_choice: 'auto',
+    tool_choice: 'required',
   })
   const responseMessage = response.choices[0].message
   const toolCalls = responseMessage.tool_calls
@@ -70,7 +70,6 @@ export async function POST(req: Request) {
       body: secondResponse.choices[0].message.content,
     })
   } else {
-    console.log(messages)
     return Response.json({
       status: 200,
       headers: {
