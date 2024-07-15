@@ -1,3 +1,5 @@
+'use server'
+
 import { signInWithEmail } from './actions'
 
 export const runtime = 'edge'
