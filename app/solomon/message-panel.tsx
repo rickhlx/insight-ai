@@ -13,18 +13,18 @@ export function MessagePanel() {
   let initialMessages: MessageType[] = []
   const [messages, setMessages] = useState(initialMessages)
 
-  const chatEndRef = useRef<HTMLDivElement | null>(null)
+  const lastMessageRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
-    if (chatEndRef.current) {
-      chatEndRef.current.scrollIntoView({ behavior: 'smooth' })
+    if (lastMessageRef.current) {
+      lastMessageRef.current.scrollIntoView({ behavior: 'smooth' })
     }
   }, [messages])
 
   const handleChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     setMessage(event.target.value)
-    if (chatEndRef.current) {
-      chatEndRef.current.scrollIntoView({ behavior: 'smooth' })
+    if (lastMessageRef.current) {
+      lastMessageRef.current.scrollIntoView({ behavior: 'smooth' })
     }
   }
 
@@ -78,10 +78,10 @@ export function MessagePanel() {
             key={index}
             message={message.text}
             time={message.time}
+            ref={index === messages.length - 1 ? lastMessageRef : null}
           />
         ))}
       </div>
-      <div ref={chatEndRef} />
       <footer className='h-22 fixed bottom-0 left-0 w-full bg-slate-700 p-4'>
         <div className='flex items-center'>
           <TextareaAutosize

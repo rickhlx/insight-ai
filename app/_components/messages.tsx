@@ -1,20 +1,25 @@
 import { motion } from 'framer-motion'
+import { forwardRef, ForwardedRef } from 'react'
 
-export function Message({
-  message,
-  time,
-  role,
-}: {
-  message: string
-  time: string
-  waiting?: boolean
-  role: 'assistant' | 'user'
-}) {
+export const Message = forwardRef(function Message(
+  {
+    message,
+    time,
+    role,
+  }: {
+    message: string
+    time: string
+    waiting?: boolean
+    role: 'assistant' | 'user'
+  },
+  ref
+) {
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       className={'mb-2 w-3/4' + (role === 'assistant' ? '' : ' ml-auto')}
+      ref={ref}
     >
       <div className='flex'>
         {role === 'assistant' && (
@@ -44,4 +49,4 @@ export function Message({
       </div>
     </motion.div>
   )
-}
+})
