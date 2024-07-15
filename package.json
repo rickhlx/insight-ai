@@ -11,7 +11,7 @@
   "dependencies": {
     "@heroicons/react": "^2.1.5",
     "@supabase/ssr": "^0.4.0",
-    "@supabase/supabase-js": "^2.44.3",
+    "@supabase/supabase-js": "^2.44.4",
     "framer-motion": "^11.3.2",
     "next": "14.2.5",
     "oneline": "^1.0.3",
