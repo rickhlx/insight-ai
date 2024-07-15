@@ -15,7 +15,7 @@
     "framer-motion": "^11.3.2",
     "next": "14.2.5",
     "oneline": "^1.0.3",
-    "openai": "^4.52.3",
+    "openai": "^4.52.7",
     "react": "^18",
     "react-dom": "^18",
     "react-textarea-autosize": "^8.5.3"
