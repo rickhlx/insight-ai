@@ -34,7 +34,7 @@ export async function POST(req: Request) {
     model: 'gpt-4o',
     messages: messages,
     tools: tools,
-    tool_choice: 'required',
+    tool_choice: 'auto',
   })
   const responseMessage = response.choices[0].message
   const toolCalls = responseMessage.tool_calls
