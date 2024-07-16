@@ -1,0 +1,3 @@
+name = "insight-ai"
+
+compatibility_flags = ["nodejs_compat"]
