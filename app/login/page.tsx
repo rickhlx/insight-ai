@@ -1,8 +1,4 @@
-'use server'
-
 import { signInWithEmail } from './actions'
-
-export const runtime = 'edge'
 
 export default function Login() {
   return (
