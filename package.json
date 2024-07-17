@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "embeddings": "tsx tools/generate-embeddings.js"
   },
   "dependencies": {
     "@heroicons/react": "^2.1.5",
@@ -25,14 +26,21 @@
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "cheerio": "^1.0.0-rc.12",
+    "crypto": "^1.0.1",
+    "dotenv": "^16.4.5",
     "eslint": "^8",
     "eslint-config-next": "14.2.5",
+    "fs": "^0.0.1-security",
     "postcss": "^8",
     "prettier": "^3.3.3",
     "prettier-plugin-tailwindcss": "^0.6.5",
+    "request": "^2.88.2",
     "supabase": "^1.183.5",
     "tailwindcss": "^3.4.1",
+    "tsx": "^3.12.7",
     "typescript": "^5",
-    "wrangler": "^3.64.0"
+    "wrangler": "^3.64.0",
+    "yaml": "^2.4.5"
   }
 }
