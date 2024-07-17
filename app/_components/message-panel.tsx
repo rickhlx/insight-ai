@@ -14,6 +14,7 @@ export function MessagePanel() {
   const [messages, setMessages] = useState(initialMessages)
 
   const lastMessageRef = useRef<HTMLDivElement | null>(null)
+  const textAreaInput = useRef<HTMLTextAreaElement | null>(null)
 
   useEffect(() => {
     if (lastMessageRef.current) {
@@ -23,8 +24,8 @@ export function MessagePanel() {
 
   const handleChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     setMessage(event.target.value)
-    if (lastMessageRef.current) {
-      lastMessageRef.current.scrollIntoView({ behavior: 'smooth' })
+    if (textAreaInput.current) {
+      textAreaInput.current.scrollIntoView({ behavior: 'smooth' })
     }
   }
 
@@ -103,6 +104,7 @@ export function MessagePanel() {
             value={message}
             onChange={handleChange}
             onKeyDown={handleKeyDown}
+            ref={textAreaInput}
           ></TextareaAutosize>
           <button
             className='ml-2 rounded-lg bg-slate-700 p-2 text-white'
