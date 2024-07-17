@@ -1,38 +1,37 @@
 -- Enable pgvector extension
 create extension if not exists "vector" with schema "extensions";
 
--- Stores the actual embeddings with some metadata
-create table "public"."article_section" (
-  id bigserial primary key,
+-- Stores the article sources with checksums
+create table "public"."articles" (
+  id bigint primary key,
+  checksum text,
   title text,
-  body text,
+  parent text,
+  citation text,
+  url text
+);
+alter table "public"."articles"
+  enable row level security;
+
+-- Stores the actual embeddings with some metadata
+create table "public"."article_sections" (
+  article_id bigint references articles(id),
+  content text,
+  pid bigint,
   embedding vector(1536)
 );
-alter table "public"."article_section"
+alter table "public"."article_sections"
   enable row level security;
 
 -- Create embedding similarity search functions
-create or replace function match_page_sections(
-    embedding vector(1536),
-    match_threshold float,
-    match_count int,
-    min_content_length int
-)
-returns table (
-    id bigint,
-    title text,
-    body text,
-    similarity float
-)
-language plpgsql
-as $$
-#variable_conflict use_variable
+CREATE OR REPLACE FUNCTION public.match_article_sections(embedding vector, match_threshold double precision, match_count integer, min_content_length integer)
+ RETURNS TABLE(id bigint, title text, body text, similarity double precision)
+ LANGUAGE plpgsql
+AS $function$#variable_conflict use_variable
 begin
   return query
   select
-    article_section.id,
-    article_section.title,
-    article_section.body,
+    article_sections.body,
     (article_section.embedding <#> embedding) * -1 as similarity
   from article_section
 
@@ -50,5 +49,19 @@ begin
   order by article_section.embedding <#> embedding
 
   limit match_count;
-end;
-$$;
+end;$function$
+;
+
+create policy "Enable read access for all users"
+on "public"."article_sections"
+as permissive
+for select
+to public
+using (true);
+
+create policy "Enable read access for all users"
+on "public"."articles"
+as permissive
+for select
+to public
+using (true);
