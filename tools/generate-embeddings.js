@@ -8,7 +8,7 @@ const fs = require('fs')
 import { createClient } from '@supabase/supabase-js'
 import OpenAI from 'openai'
 
-dotenv.config({ path: `.env.local`, override: true })
+dotenv.config({ path: `.env.production`, override: true })
 
 // load article sources into a variable
 const sources = yaml.load(
