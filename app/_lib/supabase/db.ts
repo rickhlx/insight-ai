@@ -1,9 +1,11 @@
 import { createClient } from './server'
 
 interface ArticleSection {
-  id: number
   title: string
-  body: string
+  parent: string
+  citation: string
+  url: string
+  content: string
   similarity: number
 }
 

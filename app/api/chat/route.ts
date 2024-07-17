@@ -106,7 +106,7 @@ async function searchContext(keywords: string) {
   const search = await searchArticleSections(resp)
 
   const sections = `"""
-${search.articleSections.map((article) => article.body).join('\n"""\n')}
+${search.articleSections.map((article) => `${article.title}\n${article.content}`).join('\n"""\n')}
 """`
   return sections
 }
