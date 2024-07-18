@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+import { HighlightInit } from '@highlight-run/next/client'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'] })
@@ -15,8 +16,20 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html className='h-full bg-white' lang='en'>
-      <body className={inter.className + 'h-full'}>{children}</body>
-    </html>
+    <>
+      <HighlightInit
+        excludedHostnames={['localhost']}
+        projectId={process.env.NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID}
+        serviceName='insight-ai-frontend'
+        tracingOrigins
+        networkRecording={{
+          enabled: true,
+          recordHeadersAndBody: true,
+        }}
+      />
+      <html className='h-full bg-white' lang='en'>
+        <body className={inter.className + 'h-full'}>{children}</body>
+      </html>
+    </>
   )
 }
