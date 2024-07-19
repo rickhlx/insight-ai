@@ -39,6 +39,3 @@ next-env.d.ts
 cache/
 volumes
 insight-data
-
-# cloudflare
-.wrangler
