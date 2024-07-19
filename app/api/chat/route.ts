@@ -2,11 +2,14 @@ import OpenAI from 'openai'
 import { embeddingResponse } from '@/lib/openai'
 import { searchArticleSections } from '@/lib/supabase/db'
 import oneline from 'oneline'
+import { logger } from '@/lib/logger'
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
 
 export async function POST(req: Request) {
   const { messages } = await req.json()
+
+  logger.info(messages[messages.length - 1])
 
   messages.forEach((message: any, index: number) => {
     messages[index] = {
