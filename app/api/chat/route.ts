@@ -41,6 +41,7 @@ export async function POST(req: Request) {
   const toolCalls = responseMessage.tool_calls
 
   if (response.choices[0].message.tool_calls) {
+    logger.debug(`Executing ${toolCalls?.length} tool calls from bot`)
     const availableFunctions = {
       search: searchContext,
     }
@@ -50,12 +51,19 @@ export async function POST(req: Request) {
       const functionToCall =
         availableFunctions[functionName as keyof typeof availableFunctions]
       const functionArgs = JSON.parse(toolCall.function.arguments)
-      const functionResponse = functionToCall(functionArgs.query)
+      const functionResponse = await functionToCall(functionArgs.query)
+
+      logger.debug({
+        function: toolCall.function.name,
+        args: toolCall.function.arguments,
+        response: functionResponse,
+      })
+
       messages.push({
         tool_call_id: toolCall.id,
         role: 'tool',
         name: functionName,
-        content: await functionResponse,
+        content: functionResponse,
       })
     }
 
