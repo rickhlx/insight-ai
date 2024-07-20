@@ -18,7 +18,6 @@ export async function searchArticleSections(
     'match_article_sections',
     {
       embedding,
-      match_threshold: 0.6,
       match_count: 5,
       min_content_length: 50,
     }
