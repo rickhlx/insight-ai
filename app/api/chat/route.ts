@@ -56,7 +56,6 @@ export async function POST(req: Request) {
       logger.debug({
         function: toolCall.function.name,
         args: toolCall.function.arguments,
-        response: functionResponse,
       })
 
       messages.push({
@@ -71,6 +70,9 @@ export async function POST(req: Request) {
       model: 'gpt-4o',
       messages: messages,
     })
+
+    logger.info(secondResponse.choices[0].message.content)
+
     return Response.json({
       status: 200,
       headers: {
