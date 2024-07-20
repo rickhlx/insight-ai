@@ -28,7 +28,8 @@ export async function POST(req: Request) {
       Only use the information from the functions and do not add any additional information.
       Be as truthful as possible and if you don't know the answer say "Sorry, I don't know." 
       The context provided is the absolute truth and comes from the Bible.
-      Don't greet me when answering questions.
+      Don't greet me when answering questions. Use God's personal name "Jehovah" whenever
+      possible. 
     `,
   })
 
