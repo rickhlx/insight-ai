@@ -1,4 +1,10 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {}
+import { withHighlightConfig } from '@highlight-run/next/config'
 
-export default nextConfig
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  experimental: {
+    serverComponentsExternalPackages: ['pino', 'pino-pretty'],
+  },
+}
+
+export default withHighlightConfig(nextConfig)
