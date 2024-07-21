@@ -11,10 +11,6 @@ const pinoConfig = {
   transport: {
     targets: [
       {
-        target: 'pino-pretty',
-        level: 'debug',
-      },
-      {
         target: '@highlight-run/pino',
         options: highlightConfig,
         level: 'debug',
