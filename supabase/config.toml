@@ -102,6 +102,10 @@ enable_confirmations = false
 subject = "Your Magic Link"
 content_path = "./supabase/templates/magiclink.html"
 
+[auth.email.template.invite]
+subject = "You are invited to Insight AI"
+content_path = "./supabase/templates/invite.html"
+
 [auth.sms]
 # Allow/disallow new user signups via SMS to your project.
 enable_signup = true
