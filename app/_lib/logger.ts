@@ -2,7 +2,7 @@ import type { LoggerOptions } from 'pino'
 import type { NodeOptions } from '@highlight-run/node'
 
 import 'pino-pretty'
-import '@highlight-run/pino'
+import 'pino'
 
 export const highlightConfig = {
   projectID: process.env.NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID,
