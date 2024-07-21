@@ -2,7 +2,7 @@ import OpenAI from 'openai'
 import { embeddingResponse } from '@/lib/openai'
 import { searchArticleSections } from '@/lib/supabase/db'
 import oneline from 'oneline'
-import { logger } from '@/lib/logger'
+import logger from '@/lib/logger'
 import { withAppRouterHighlight } from '@/lib/highlight'
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })

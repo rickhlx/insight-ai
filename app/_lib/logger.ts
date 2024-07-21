@@ -1,4 +1,4 @@
-import { pino, type LoggerOptions } from 'pino'
+import type { LoggerOptions } from 'pino'
 import type { NodeOptions } from '@highlight-run/node'
 
 export const highlightConfig = {
@@ -10,6 +10,10 @@ const pinoConfig = {
   level: 'debug',
   transport: {
     targets: [
+      {
+        target: 'pino-pretty',
+        level: 'debug',
+      },
       {
         target: '@highlight-run/pino',
         options: highlightConfig,
@@ -24,4 +28,5 @@ if (process.env.NEXT_RUNTIME === 'nodejs') {
   H.init(highlightConfig)
 }
 
-export const logger = pino(pinoConfig)
+const logger = require('pino')(pinoConfig)
+export default logger
