@@ -3,10 +3,11 @@ import { embeddingResponse } from '@/lib/openai'
 import { searchArticleSections } from '@/lib/supabase/db'
 import oneline from 'oneline'
 import { logger } from '@/lib/logger'
+import { withAppRouterHighlight } from '@/lib/highlight'
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
 
-export async function POST(req: Request) {
+export const POST = withAppRouterHighlight(async function POST(req: Request) {
   const { messages } = await req.json()
 
   logger.info(messages[messages.length - 1])
@@ -91,7 +92,7 @@ export async function POST(req: Request) {
       body: response.choices[0].message.content,
     })
   }
-}
+})
 
 const tools: any = [
   {
