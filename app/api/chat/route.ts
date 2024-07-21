@@ -77,8 +77,6 @@ export const POST = withAppRouterHighlight(async function POST(req: Request) {
       messages: messages,
     })
 
-    logger.info(secondResponse.choices[0].message.content)
-
     return Response.json({
       status: 200,
       headers: {
