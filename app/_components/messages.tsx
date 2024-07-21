@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
 import { forwardRef, ForwardedRef } from 'react'
+import Markdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 
 export const Message = forwardRef(function Message(
   {
@@ -31,13 +33,36 @@ export const Message = forwardRef(function Message(
         )}
         <div
           className={
-            '-z-10 rounded-xl bg-slate-300 px-5 py-2' +
+            '-z-10 space-y-3 text-pretty rounded-xl bg-slate-300 px-5 py-2 text-sm' +
             (role == 'assistant' ? ' -ml-2' : ' ml-auto')
           }
         >
-          <p className='whitespace-pre-wrap text-pretty break-words text-sm'>
+          <Markdown
+            remarkPlugins={[remarkGfm]}
+            components={{
+              ol(props) {
+                const { node, ...rest } = props
+                return (
+                  <ol
+                    className='list-inside list-decimal space-y-1'
+                    {...rest}
+                  />
+                )
+              },
+              ul(props) {
+                const { node, ...rest } = props
+                return (
+                  <ul className='list-inside list-disc space-y-1' {...rest} />
+                )
+              },
+              p(props) {
+                const { node, ...rest } = props
+                return <p className='whitespace-pre-wrap' {...rest} />
+              },
+            }}
+          >
             {message}
-          </p>
+          </Markdown>
         </div>
       </div>
       <div
