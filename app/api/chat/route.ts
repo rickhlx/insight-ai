@@ -10,7 +10,7 @@ const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
 export const POST = withAppRouterHighlight(async function POST(req: Request) {
   const { messages } = await req.json()
 
-  logger.info(messages[messages.length - 1])
+  logger.info(messages[messages.length - 1].text)
 
   messages.forEach((message: any, index: number) => {
     messages[index] = {
@@ -45,6 +45,7 @@ export const POST = withAppRouterHighlight(async function POST(req: Request) {
 
   if (response.choices[0].message.tool_calls) {
     logger.debug(`Executing ${toolCalls?.length} tool calls from bot`)
+
     const availableFunctions = {
       search: searchContext,
     }
@@ -56,10 +57,12 @@ export const POST = withAppRouterHighlight(async function POST(req: Request) {
       const functionArgs = JSON.parse(toolCall.function.arguments)
       const functionResponse = await functionToCall(functionArgs.query)
 
-      logger.debug({
-        function: toolCall.function.name,
-        args: toolCall.function.arguments,
-      })
+      logger.debug(
+        {
+          function: functionName,
+        },
+        functionArgs.query
+      )
 
       messages.push({
         tool_call_id: toolCall.id,
