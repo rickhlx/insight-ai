@@ -77,24 +77,26 @@ export function MessagePanel() {
   }
 
   return (
-    <main className='mb-20 flex-grow overflow-y-auto p-4'>
-      <div className='space-y-4'>
-        <Message
-          role='assistant'
-          message='Hello, my name is King Solomon. How can I help you?'
-          time={new Date().toLocaleTimeString().replace(/(.*)\D\d+/, '$1')}
-        />
-        {messages.map((message, index) => (
+    <>
+      <main className='flex-grow overflow-y-auto p-4'>
+        <div className='space-y-4'>
           <Message
-            role={message.role}
-            key={index}
-            message={message.text}
-            time={message.time}
-            ref={index === messages.length - 1 ? lastMessageRef : null}
+            role='assistant'
+            message='Hello, my name is King Solomon. How can I help you?'
+            time={new Date().toLocaleTimeString().replace(/(.*)\D\d+/, '$1')}
           />
-        ))}
-      </div>
-      <footer className='h-22 fixed bottom-0 left-0 w-full bg-slate-700 p-4'>
+          {messages.map((message, index) => (
+            <Message
+              role={message.role}
+              key={index}
+              message={message.text}
+              time={message.time}
+              ref={index === messages.length - 1 ? lastMessageRef : null}
+            />
+          ))}
+        </div>
+      </main>
+      <footer className='h-22 bottom-0 left-0 w-full bg-slate-700 p-4'>
         <div className='flex items-center'>
           <TextareaAutosize
             id='messageInput'
@@ -114,6 +116,6 @@ export function MessagePanel() {
           </button>
         </div>
       </footer>
-    </main>
+    </>
   )
 }
