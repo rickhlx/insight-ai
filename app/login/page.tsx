@@ -12,17 +12,25 @@ export default function Login() {
 
   return (
     <>
-      <div className='flex h-screen min-h-full flex-1 flex-col justify-center bg-slate-50 px-6 py-12 lg:px-8'>
+      <div className='flex h-screen min-h-full flex-1 flex-col justify-center px-6 py-12 lg:px-8'>
         {state?.isSubmitted ? (
-          <h2 className='mx-auto text-center text-3xl font-semibold text-slate-800'>
-            📧 <br /> Check your email for the login link!
-          </h2>
+          <>
+            <h1 className='mx-auto mb-2 text-center text-5xl font-bold text-rose-400'>
+              Insight AI
+            </h1>
+            <h2 className='mx-auto text-center text-2xl font-extralight text-slate-700'>
+              Check your email for the login link!
+            </h2>
+            <hr className='mx-auto mt-24 w-1/2' />
+            <div className='mx-auto mt-5'>Made with ❤️ by Ricardo</div>
+          </>
         ) : (
           <>
-            <h1 className='mx-auto mb-10 text-center text-3xl font-bold text-slate-700'>
-              💡
-              <br />
-              Login to Insight AI
+            <h2 className='mx-auto text-center text-2xl text-slate-600'>
+              Login to
+            </h2>
+            <h1 className='mx-auto mb-10 text-center text-5xl font-bold text-rose-400'>
+              Insight AI
             </h1>
 
             <div className='sm:mx-auto sm:w-full sm:max-w-sm'>
@@ -36,7 +44,7 @@ export default function Login() {
                       required
                       autoComplete='email'
                       placeholder='Email address'
-                      className='block w-full rounded-md border-0 py-1.5 pl-3 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset sm:text-sm sm:leading-6'
+                      className='block w-full rounded-md py-1.5 pl-3 text-gray-900 shadow-sm outline-none ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 sm:text-sm sm:leading-6'
                     />
                   </div>
                 </div>
