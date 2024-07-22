@@ -37,7 +37,7 @@
     "cheerio": "^1.0.0-rc.12",
     "crypto": "^1.0.1",
     "dotenv": "^16.4.5",
-    "eslint": "^8",
+    "eslint": "^9",
     "eslint-config-next": "14.2.5",
     "fs": "^0.0.1-security",
     "postcss": "^8",
