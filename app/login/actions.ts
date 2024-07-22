@@ -1,11 +1,10 @@
 'use server'
 
-import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
 import { createClient } from '@/lib/supabase/server'
 
-export async function signInWithEmail(formData: FormData) {
+export async function signInWithEmail(prevState: any, formData: FormData) {
   const supabase = createClient()
 
   const { error } = await supabase.auth.signInWithOtp({
@@ -16,9 +15,8 @@ export async function signInWithEmail(formData: FormData) {
   })
 
   if (error) {
-    redirect('/')
+    throw 'There was an error sending the email link'
   }
 
-  revalidatePath('/', 'layout')
-  redirect('/')
+  return { isSubmitted: true }
 }
