@@ -5,6 +5,8 @@ import oneline from 'oneline'
 import logger from '@/lib/logger'
 import { withAppRouterHighlight } from '@/lib/highlight'
 
+export const maxDuration = 60
+
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
 
 export const POST = withAppRouterHighlight(async function POST(req: Request) {
