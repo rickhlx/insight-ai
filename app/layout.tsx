@@ -27,7 +27,7 @@ export default function RootLayout({
           recordHeadersAndBody: true,
         }}
       />
-      <html className='h-full bg-white' lang='en'>
+      <html className='bg-white' lang='en'>
         <body className={inter.className + 'h-full'}>{children}</body>
       </html>
     </>

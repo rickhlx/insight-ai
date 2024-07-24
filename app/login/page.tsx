@@ -12,7 +12,7 @@ export default function Login() {
 
   return (
     <>
-      <div className='flex h-screen min-h-full flex-1 flex-col justify-center px-6 py-12 lg:px-8'>
+      <div className='flex h-dvh flex-1 flex-col justify-center px-6 py-12 lg:px-8'>
         {state?.isSubmitted ? (
           <>
             <h1 className='mx-auto mb-2 text-center text-5xl font-bold text-rose-400'>
