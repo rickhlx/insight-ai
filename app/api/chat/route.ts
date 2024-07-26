@@ -6,6 +6,7 @@ import logger from '@/lib/logger'
 import { withAppRouterHighlight } from '@/lib/highlight'
 
 export const maxDuration = 60
+export const dynamic = 'force-dynamic'
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
 
@@ -74,17 +75,17 @@ export const POST = withAppRouterHighlight(async function POST(req: Request) {
       })
     }
 
-    const secondResponse = await openai.chat.completions.create({
+    const stream = await openai.chat.completions.create({
       model: 'gpt-4o',
       messages: messages,
+      stream: true,
     })
 
-    return Response.json({
+    return new Response(stream.toReadableStream(), {
       status: 200,
       headers: {
-        'Content-Type': 'application/json',
+        'Content-Type': 'text/event-stream',
       },
-      body: secondResponse.choices[0].message.content,
     })
   } else {
     return Response.json({
