@@ -24,6 +24,13 @@ export function MessagePanel() {
     }
   }, [messages])
 
+  useEffect(() => {
+    const prewarm = async () => {
+      const resp = await fetch('/api/chat', { method: 'GET' })
+    }
+    prewarm()
+  }, [])
+
   const handleChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
     setMessage(event.target.value)
     if (textAreaInput.current) {

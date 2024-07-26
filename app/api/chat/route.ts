@@ -10,6 +10,12 @@ export const dynamic = 'force-dynamic'
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
 
+export const GET = withAppRouterHighlight(async function GET() {
+  return Response.json({
+    status: 200,
+  })
+})
+
 export const POST = withAppRouterHighlight(async function POST(req: Request) {
   const { messages } = await req.json()
 
