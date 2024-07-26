@@ -5,7 +5,7 @@ import { useState, useEffect, useRef, KeyboardEvent, ChangeEvent } from 'react'
 import { Message } from '@/components/messages'
 import { MessageType } from '@/lib/types'
 
-import { ChatCompletionChunk } from 'openai/resources/index.mjs'
+import { ChatCompletionChunk } from 'openai/resources/index'
 
 import TextareaAutosize from 'react-textarea-autosize'
 
