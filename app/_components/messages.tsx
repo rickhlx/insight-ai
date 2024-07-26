@@ -9,7 +9,7 @@ export const Message = forwardRef(function Message(
     time,
     role,
   }: {
-    message: string
+    message: string | undefined
     time: string
     waiting?: boolean
     role: 'assistant' | 'user'
@@ -61,7 +61,7 @@ export const Message = forwardRef(function Message(
               },
             }}
           >
-            {message}
+            {message ? message : '...'}
           </Markdown>
         </div>
       </div>
