@@ -132,9 +132,9 @@ export function MessagePanel() {
               key={index}
               message={message.text}
               time={message.time}
-              ref={index === messages.length - 1 ? lastMessageRef : null}
             />
           ))}
+          <div ref={lastMessageRef} />
         </div>
       </main>
       <footer className='h-22 bottom-0 left-0 w-full bg-slate-700 p-4'>
