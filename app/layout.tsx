@@ -18,7 +18,7 @@ export default function RootLayout({
   return (
     <>
       <HighlightInit
-        excludedHostnames={['localhost']}
+        excludedHostnames={['localhost', '127.0.0.1']}
         projectId={process.env.NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID}
         serviceName='insight-ai-frontend'
         tracingOrigins
