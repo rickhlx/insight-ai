@@ -1,5 +1,5 @@
 export type MessageType = {
   role: 'assistant' | 'user'
-  text: string
+  text: string | undefined
   time: string
 }
