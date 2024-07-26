@@ -5,6 +5,8 @@ import { useState, useEffect, useRef, KeyboardEvent, ChangeEvent } from 'react'
 import { Message } from '@/components/messages'
 import { MessageType } from '@/lib/types'
 
+import { ChatCompletionChunk } from 'openai/src/resources/index.js'
+
 import TextareaAutosize from 'react-textarea-autosize'
 
 export function MessagePanel() {
@@ -61,18 +63,57 @@ export function MessagePanel() {
         body: JSON.stringify({ messages: [...messages, userMessage] }),
       })
 
-      const { body } = await resp.json()
+      if (resp.headers.get('Content-Type') == 'application/json') {
+        const { body } = await resp.json()
 
-      if (resp.ok) {
-        botMessage.text = body
-        setMessages((prevMessages) => [...prevMessages, botMessage])
-      } else {
-        botMessage.text = 'Not feeling well right now, come back later.'
-        setMessages((prevMessages) => [...prevMessages, botMessage])
+        if (resp.ok) {
+          botMessage.text = body
+          setMessages((prevMessages) => [...prevMessages, botMessage])
+          return
+        }
       }
-    } catch {
+
+      setMessages((prevMessages) => [...prevMessages, botMessage])
+
+      const reader = resp.body?.getReader()
+
+      let decoder = new TextDecoder('utf8')
+
+      while (true) {
+        const result = await reader?.read()
+        if (result?.done) {
+          break
+        }
+
+        let chunk = decoder.decode(result?.value)
+        const lines = chunk.split('\n').filter((line) => line.trim() !== '')
+
+        for (const line of lines) {
+          const completionChunk: ChatCompletionChunk = JSON.parse(line)
+          if (
+            completionChunk.choices &&
+            completionChunk.choices[0].delta.content
+          ) {
+            setMessages((prevMessages) => {
+              const updatedMessages = [...prevMessages]
+              const lastIndex = updatedMessages.length - 1
+              if (updatedMessages[lastIndex].role === 'assistant') {
+                updatedMessages[lastIndex] = {
+                  ...updatedMessages[lastIndex],
+                  text:
+                    updatedMessages[lastIndex].text +
+                    completionChunk.choices[0].delta.content!,
+                }
+              }
+              return updatedMessages
+            })
+          }
+        }
+      }
+    } catch (e) {
       botMessage.text = 'Not feeling well right now, come back later.'
       setMessages((prevMessages) => [...prevMessages, botMessage])
+      console.error(e)
     }
   }
 
