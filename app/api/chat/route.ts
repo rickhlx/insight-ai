@@ -2,7 +2,7 @@ import OpenAI from 'openai'
 import { embeddingResponse } from '@/lib/openai'
 import { searchArticleSections } from '@/lib/supabase/db'
 import oneline from 'oneline'
-import { withAppRouterHighlight } from '@/lib/highlight'
+import { withEdgeHighlight } from '@/lib/highlight'
 import { lookupBibleVerse } from '@/lib/bible-lookup'
 
 export const runtime = 'edge'
@@ -10,13 +10,13 @@ export const dynamic = 'force-dynamic'
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
 
-export const GET = withAppRouterHighlight(async function GET() {
+export const GET = withEdgeHighlight(async function GET() {
   return Response.json({
     status: 200,
   })
 })
 
-export const POST = withAppRouterHighlight(async function POST(req: Request) {
+export const POST = withEdgeHighlight(async function POST(req: Request) {
   const { messages } = await req.json()
 
   console.info(messages[messages.length - 1].text)
