@@ -4,6 +4,7 @@ import { searchArticleSections } from '@/lib/supabase/db'
 import oneline from 'oneline'
 import logger from '@/lib/logger'
 import { withAppRouterHighlight } from '@/lib/highlight'
+import { lookupBibleVerse } from '@/lib/bible-lookup'
 
 export const maxDuration = 60
 export const dynamic = 'force-dynamic'
@@ -39,7 +40,9 @@ export const POST = withAppRouterHighlight(async function POST(req: Request) {
       Be as truthful as possible and if you don't know the answer say "Sorry, I don't know." 
       The context provided is the absolute truth and comes from the Bible.
       Don't greet me when answering questions. Use God's personal name "Jehovah" whenever
-      possible. Answer in markdown.
+      possible. When quoting or reading scriptures, use the New World Translation.
+      Avoid talking about superheros, magic, or anything that is not in the Bible.
+      Answer in markdown. 
     `,
   })
 
@@ -57,6 +60,7 @@ export const POST = withAppRouterHighlight(async function POST(req: Request) {
 
     const availableFunctions = {
       search: searchContext,
+      lookup_scripture: lookupBibleVerse,
     }
     messages.push(responseMessage)
     for (const toolCall of toolCalls!) {
@@ -64,7 +68,7 @@ export const POST = withAppRouterHighlight(async function POST(req: Request) {
       const functionToCall =
         availableFunctions[functionName as keyof typeof availableFunctions]
       const functionArgs = JSON.parse(toolCall.function.arguments)
-      const functionResponse = await functionToCall(functionArgs.query)
+      const functionResponse = await functionToCall(functionArgs)
 
       logger.debug(
         {
@@ -123,10 +127,28 @@ const tools: any = [
       },
     },
   },
+  {
+    type: 'function',
+    function: {
+      name: 'lookup_scripture',
+      description: 'Lookup bible scriptures using the New World Translation.',
+      parameters: {
+        type: 'object',
+        properties: {
+          scripture: {
+            type: 'string',
+            description:
+              'Bible scripture to lookup, e.g Genesis 1:1, John 3:16, Matthew 6:9-13',
+          },
+        },
+        required: ['scripture'],
+      },
+    },
+  },
 ]
 
-async function searchContext(keywords: string) {
-  const resp = await embeddingResponse(keywords)
+async function searchContext(args: any) {
+  const resp = await embeddingResponse(args.query)
   const search = await searchArticleSections(resp)
 
   const sections = `"""
