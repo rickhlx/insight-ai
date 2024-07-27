@@ -2,7 +2,6 @@ import OpenAI from 'openai'
 import { embeddingResponse } from '@/lib/openai'
 import { searchArticleSections } from '@/lib/supabase/db'
 import oneline from 'oneline'
-import logger from '@/lib/logger'
 import { withAppRouterHighlight } from '@/lib/highlight'
 import { lookupBibleVerse } from '@/lib/bible-lookup'
 
@@ -20,7 +19,7 @@ export const GET = withAppRouterHighlight(async function GET() {
 export const POST = withAppRouterHighlight(async function POST(req: Request) {
   const { messages } = await req.json()
 
-  logger.info(messages[messages.length - 1].text)
+  console.info(messages[messages.length - 1].text)
 
   messages.forEach((message: any, index: number) => {
     messages[index] = {
@@ -56,7 +55,7 @@ export const POST = withAppRouterHighlight(async function POST(req: Request) {
   const toolCalls = responseMessage.tool_calls
 
   if (response.choices[0].message.tool_calls) {
-    logger.debug(`Executing ${toolCalls?.length} tool calls from bot`)
+    console.debug(`Executing ${toolCalls?.length} tool calls from bot`)
 
     const availableFunctions = {
       search: searchContext,
@@ -70,7 +69,7 @@ export const POST = withAppRouterHighlight(async function POST(req: Request) {
       const functionArgs = JSON.parse(toolCall.function.arguments)
       const functionResponse = await functionToCall(functionArgs)
 
-      logger.debug(
+      console.debug(
         {
           function: functionName,
         },
