@@ -2,7 +2,7 @@ import OpenAI from 'openai'
 import { embeddingResponse } from '@/lib/openai'
 import { searchArticleSections } from '@/lib/supabase/db'
 import oneline from 'oneline'
-import { withEdgeHighlight } from '@/lib/highlight'
+import { withEdgeHighlight } from '@/lib/highlight/edge'
 import { lookupBibleVerse } from '@/lib/bible-lookup'
 
 export const runtime = 'edge'
