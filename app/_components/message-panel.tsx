@@ -130,7 +130,7 @@ export function MessagePanel() {
         <div className='space-y-4'>
           <Message
             role='assistant'
-            message='Hello, my name is King Solomon. How can I help you?'
+            message='Hola, mi nombre es el Rey Salomón. ¿En qué puedo ayudarte hoy?'
             time={new Date().toLocaleTimeString().replace(/(.*)\D\d+/, '$1')}
           />
           {messages.map((message, index) => (
