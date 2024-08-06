@@ -127,7 +127,7 @@ export function MessagePanel() {
   return (
     <>
       <main className='flex-grow overflow-y-auto p-4'>
-        <div className='space-y-4'>
+        <div className='mx-auto max-w-screen-md space-y-4'>
           <Message
             role='assistant'
             message='Hello, my name is King Solomon. How can I help you?'
