@@ -20,21 +20,23 @@ export const Message = forwardRef(function Message(
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
-      className={'mb-2 w-3/4' + (role === 'assistant' ? '' : ' ml-auto')}
+      className={'mb-2' + (role === 'assistant' ? '' : ' ml-auto w-3/4')}
       ref={ref}
     >
       <div className='flex'>
         {role === 'assistant' && (
           <img
-            className='h-10 w-10 self-end rounded-full'
+            className='h-10 w-10 self-start rounded-full'
             alt='King Solomon'
             src='/solomon.png'
           />
         )}
         <div
           className={
-            '-z-10 space-y-3 text-pretty rounded-xl bg-slate-300 px-5 py-2 text-sm' +
-            (role == 'assistant' ? ' -ml-2' : ' ml-auto')
+            '-z-10 space-y-3 text-pretty px-5 py-2 text-sm' +
+            (role == 'assistant'
+              ? ' -ml-2'
+              : ' ml-auto rounded-xl bg-slate-300')
           }
         >
           <Markdown
@@ -66,9 +68,7 @@ export const Message = forwardRef(function Message(
         </div>
       </div>
       <div
-        className={
-          'text-xs' + (role == 'assistant' ? ' ml-10 text-start' : ' text-end')
-        }
+        className={'text-xs' + (role == 'assistant' ? ' hidden' : ' text-end')}
       >
         {time}
       </div>
