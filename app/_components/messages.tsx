@@ -33,7 +33,7 @@ export const Message = forwardRef(function Message(
         )}
         <div
           className={
-            '-z-10 space-y-3 text-pretty px-5 py-2 text-base lg:text-lg' +
+            'space-y-3 text-pretty px-5 py-2 text-base lg:text-lg' +
             (role == 'assistant'
               ? ' -ml-2'
               : ' ml-auto rounded-xl bg-slate-300')
@@ -60,6 +60,15 @@ export const Message = forwardRef(function Message(
               p(props) {
                 const { node, ...rest } = props
                 return <p className='whitespace-pre-wrap' {...rest} />
+              },
+              a(props) {
+                const { node, ...rest } = props
+                return (
+                  <a
+                    className='text-orange-600 no-underline hover:underline'
+                    {...rest}
+                  />
+                )
               },
             }}
           >
