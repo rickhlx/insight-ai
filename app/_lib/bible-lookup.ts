@@ -16,7 +16,13 @@ export async function lookupBibleVerse(args: any) {
     $('.b').remove()
     $('.fn').remove()
     const verseText = $('.pub-nwtsty > article').text().trim()
-    return verseText
+
+    const verseResponse = {
+      verse: verse,
+      link: encodedVerseURI,
+      text: verseText,
+    }
+    return JSON.stringify(verseResponse)
   } catch (e) {
     console.error(`Failed to lookup Bible verse: ${e}`)
   }
