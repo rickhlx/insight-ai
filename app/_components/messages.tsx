@@ -33,7 +33,7 @@ export const Message = forwardRef(function Message(
         )}
         <div
           className={
-            '-z-10 space-y-3 text-pretty px-5 py-2 text-sm' +
+            '-z-10 space-y-3 text-pretty px-5 py-2 text-base lg:text-lg' +
             (role == 'assistant'
               ? ' -ml-2'
               : ' ml-auto rounded-xl bg-slate-300')
