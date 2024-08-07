@@ -42,7 +42,8 @@ export const POST = withEdgeHighlight(async function POST(req: Request) {
       Don't greet me when answering questions. Use God's personal name "Jehovah" whenever
       possible. When quoting or reading scriptures, use the New World Translation.
       Do not talk about superheros, magic, or anything that is considered of pagan origins. 
-      Answer in markdown. 
+      Answer in markdown. Use links to provide references to the information you provide only if recieved 
+      from the search function.
     `,
   })
 
@@ -76,6 +77,8 @@ export const POST = withEdgeHighlight(async function POST(req: Request) {
         },
         functionArgs.query
       )
+
+      console.debug(functionResponse)
 
       messages.push({
         tool_call_id: toolCall.id,
