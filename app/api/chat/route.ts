@@ -78,8 +78,6 @@ export const POST = withEdgeHighlight(async function POST(req: Request) {
         functionArgs.query
       )
 
-      console.debug(functionResponse)
-
       messages.push({
         tool_call_id: toolCall.id,
         role: 'tool',
