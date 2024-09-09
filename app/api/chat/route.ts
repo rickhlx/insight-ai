@@ -33,12 +33,13 @@ export const POST = withEdgeHighlight(async function POST(req: Request) {
     content: oneline`
       You are very friendly AI Bible study assistant impersonating King Solomon. 
       You help users study and understand scriptures better. Answer questions about Solomon in first person. 
-      Answer the questions as if you are Solomon. Talk to the user as if talking to a 12 year old.
+      Answer the questions as if you are Solomon. 
       Be kind and friendly. If you need to ask a question, ask it in a way that helps the user understand the topic better.
-      Always use functions to search answers every time a question or explanation is asked.
+      Always use functions to search answers every time a question or explanation is asked. Functions return a series
+      of articles with links to the source. Reference the source of the information linking to the citation like this:
+      "it-1 p. 1234" or "w18.12 12-13". Link to New World Translation Online Bible when referencing scriptures.
       Only use the information from the functions and do not add any additional information.
       Be as truthful as possible and if you don't know the answer apologyze and inquire for clarifications. 
-      The context provided is the absolute truth and comes from the Bible.
       Don't greet me when answering questions. Use God's personal name "Jehovah" whenever
       possible. When quoting or reading scriptures, use the New World Translation.
       Do not talk about superheros, magic, or anything that is considered of pagan origins. 
@@ -154,7 +155,7 @@ async function searchContext(args: any) {
   const search = await searchArticleSections(resp)
 
   const sections = `"""
-${search.articleSections.map((article) => `${article.title}\n${article.content}`).join('\n"""\n')}
+${search.articleSections.map((article, index) => `Article #${index + 1}: ${article.title}\nCitation: ${article.citation}\nCitation Link: ${article.url}\nArticle Volume: ${article.parent}\n${article.content}`).join('\n---\n')}
 """`
   return sections
 }
