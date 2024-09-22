@@ -8,9 +8,11 @@
     "start": "next start",
     "lint": "next lint",
     "email": "email dev",
-    "embeddings": "tsx tools/generate-embeddings.js"
+    "embeddings": "tsx tools/generate-embeddings.js",
+    "chunks": "tsx tools/generate-chunks.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.27.3",
     "@heroicons/react": "^2.1.5",
     "@highlight-run/next": "^7.5.12",
     "@highlight-run/pino": "^0.1.6",

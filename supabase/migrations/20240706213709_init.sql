@@ -18,7 +18,8 @@ create table "public"."article_sections" (
   article_id bigint references articles(id),
   content text,
   pid bigint,
-  embedding vector(1536)
+  embedding vector(1536),
+  context text,
 );
 alter table "public"."article_sections"
   enable row level security;
