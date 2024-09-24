@@ -149,7 +149,7 @@ const tools: any = [
 
 async function searchContext(args: any) {
   const resp = await embeddingResponse(args.query)
-  const search = await searchArticleSections(resp)
+  const search = await searchArticleSections(resp, args.query)
 
   const sections = `"""
 ${search.articleSections.map((article, index) => `Article #${index + 1}: ${article.title}\nCitation: ${article.citation}\nCitation Link: ${article.url}\nArticle Volume: ${article.parent}\n${article.content}`).join('\n---\n')}

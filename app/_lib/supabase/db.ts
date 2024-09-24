@@ -10,7 +10,8 @@ interface ArticleSection {
 }
 
 export async function searchArticleSections(
-  embedding: any
+  embedding: any,
+  query: string
 ): Promise<{ matchError: any; articleSections: ArticleSection[] }> {
   const supabase = createClient()
 
@@ -18,8 +19,9 @@ export async function searchArticleSections(
     'match_article_sections',
     {
       embedding,
-      match_count: 5,
+      match_count: 10,
       min_content_length: 50,
+      query,
     }
   )
   return { matchError, articleSections }
