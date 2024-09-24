@@ -26,9 +26,9 @@ BEGIN
         -- Full-text search results with ranking
         SELECT 
             article_sections.article_id, 
-            ts_rank_cd(to_tsvector('english', article_sections.content), plainto_tsquery(search_query)) AS text_rank
+            CAST(ts_rank_cd(fts, plainto_tsquery(search_query)) AS double precision) AS text_rank
         FROM article_sections
-        WHERE to_tsvector('english', article_sections.content) @@ plainto_tsquery(search_query)
+        WHERE fts @@ plainto_tsquery(search_query)
     ),
     similarity_results AS (
         -- Embedding similarity results
