@@ -16,7 +16,7 @@ export async function searchArticleSections(
   const supabase = createClient()
 
   const { error: matchError, data: articleSections } = await supabase.rpc(
-    'match_article_sections',
+    'match_article_sections_with_text_search',
     {
       embedding,
       match_count: 10,
