@@ -19,7 +19,7 @@ create table "public"."article_sections" (
   content text,
   pid bigint,
   embedding vector(1536),
-  context text,
+  context text
 );
 alter table "public"."article_sections"
   enable row level security;
