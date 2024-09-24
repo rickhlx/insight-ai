@@ -7,6 +7,8 @@ interface ArticleSection {
   url: string
   content: string
   similarity: number
+  text_rank: number
+  combined_score: number
 }
 
 export async function searchArticleSections(
