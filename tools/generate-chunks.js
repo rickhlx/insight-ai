@@ -82,7 +82,8 @@ async function main() {
         }
 
         // Skip articles that are too small
-        if (articleSections.length <= 20) {
+        if (articleSections.length <= 0) {
+          console.log(`[${articleTitle}] Article has no sections`)
           continue
         }
 
