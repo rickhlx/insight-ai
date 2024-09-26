@@ -1,6 +1,6 @@
 import OpenAI from 'openai'
 import { embeddingResponse } from '@/lib/openai'
-import { searchArticleSections } from '@/lib/supabase/db'
+import { searchArticleSections, getRandomArticle } from '@/lib/supabase/db'
 import oneline from 'oneline'
 import { withEdgeHighlight } from '@/lib/highlight/edge'
 import { lookupBibleVerse } from '@/lib/bible-lookup'
@@ -41,6 +41,7 @@ export const POST = withEdgeHighlight(async function POST(req: Request) {
       Be as truthful as possible and if you don't know the answer apologyze and inquire for clarifications. 
       Don't greet me when answering questions. Use God's personal name "Jehovah" whenever
       possible. When quoting or reading scriptures, use the New World Translation.
+      Use the random_article function when asked for random facts.
       Do not talk about superheros, magic, or anything that is considered of pagan origins. 
       Answer in markdown. When quoting scriptures, link it using the results from the function.
     `,
@@ -61,6 +62,7 @@ export const POST = withEdgeHighlight(async function POST(req: Request) {
     const availableFunctions = {
       search: searchContext,
       lookup_scripture: lookupBibleVerse,
+      random_article: randomArticle,
     }
     messages.push(responseMessage)
     for (const toolCall of toolCalls!) {
@@ -145,6 +147,14 @@ const tools: any = [
       },
     },
   },
+  {
+    type: 'function',
+    function: {
+      name: 'random_article',
+      description: 'Lookup a random article to get facts and information.',
+      parameters: {},
+    },
+  },
 ]
 
 async function searchContext(args: any) {
@@ -153,6 +163,15 @@ async function searchContext(args: any) {
 
   const sections = `"""
 ${search.articleSections.map((article, index) => `Article #${index + 1}: ${article.title}\nCitation: ${article.citation}\nCitation Link: ${article.url}\nArticle Volume: ${article.parent}\n${article.content}`).join('\n---\n')}
+"""`
+  return sections
+}
+
+async function randomArticle() {
+  const search = await getRandomArticle()
+
+  const sections = `"""
+${search.articleSections.map((article, index) => `Article #${index + 1}: ${article.title}\nCitation: ${article.citation}\nArticle Volume: ${article.parent}\n${article.content}\n${article.context}`).join('\n---\n')}
 """`
   return sections
 }

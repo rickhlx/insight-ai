@@ -11,6 +11,15 @@ interface ArticleSection {
   combined_score: number
 }
 
+interface RandomArticleSection {
+  title: string
+  parent: string
+  citation: string
+  content: string
+  context: string
+  pid: number
+}
+
 export async function searchArticleSections(
   embedding: any,
   search_query: string
@@ -25,6 +34,18 @@ export async function searchArticleSections(
       min_content_length: 50,
       search_query,
     }
+  )
+  return { matchError, articleSections }
+}
+
+export async function getRandomArticle(): Promise<{
+  matchError: any
+  articleSections: RandomArticleSection[]
+}> {
+  const supabase = createClient()
+
+  const { error: matchError, data: articleSections } = await supabase.rpc(
+    'get_random_article_sections'
   )
   return { matchError, articleSections }
 }
