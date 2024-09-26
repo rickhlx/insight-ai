@@ -21,7 +21,7 @@ export async function searchArticleSections(
     'match_article_sections_with_text_search',
     {
       embedding,
-      match_count: 10,
+      match_count: 25,
       min_content_length: 50,
       search_query,
     }
