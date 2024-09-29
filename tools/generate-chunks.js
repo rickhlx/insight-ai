@@ -32,7 +32,7 @@ const client = new Anthropic({
 })
 
 const sources = yaml.load(
-  fs.readFileSync('sources/article-sources-insight.yaml', 'utf8')
+  fs.readFileSync('sources/beliefs-clarified.yaml', 'utf8')
 )
 
 async function main() {
@@ -275,7 +275,7 @@ function getArticleFromSource(url) {
       const articleCitation = $('#documentCitationInformation strong').text()
 
       // Hash the article data to check when content changed
-      const articleText = $('article .sb')
+      const articleText = $('article .bodyTxt p[data-pid]')
       const articleTextRaw = articleText.text()
       const articleChecksum = crypto
         .createHash('sha256')
@@ -284,7 +284,7 @@ function getArticleFromSource(url) {
 
       // Save each relevant section of the article into a list
       const articleSections = []
-      $('article .sb').each(function () {
+      $('article .bodyTxt p[data-pid]').each(function () {
         // Cleanup the text removing whitespace and paragraph numbers
         let sectionText = $(this).text().replace(/\s+/g, ' ').trim()
         sectionText = sectionText.replace(/^\d+\.?\s?/g, '')
