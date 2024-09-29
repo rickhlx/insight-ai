@@ -275,7 +275,7 @@ function getArticleFromSource(url) {
       const articleCitation = $('#documentCitationInformation strong').text()
 
       // Hash the article data to check when content changed
-      const articleText = $('article .bodyTxt p[data-pid]')
+      const articleText = $('article .bodyTxt p[data-pid]').not('.qu')
       const articleTextRaw = articleText.text()
       const articleChecksum = crypto
         .createHash('sha256')
@@ -284,13 +284,15 @@ function getArticleFromSource(url) {
 
       // Save each relevant section of the article into a list
       const articleSections = []
-      $('article .bodyTxt p[data-pid]').each(function () {
-        // Cleanup the text removing whitespace and paragraph numbers
-        let sectionText = $(this).text().replace(/\s+/g, ' ').trim()
-        sectionText = sectionText.replace(/^\d+\.?\s?/g, '')
-        const sectionId = $(this).attr('data-pid')
-        articleSections.push({ sectionText, sectionId })
-      })
+      $('article .bodyTxt p[data-pid]')
+        .not('.qu')
+        .each(function () {
+          // Cleanup the text removing whitespace and paragraph numbers
+          let sectionText = $(this).text().replace(/\s+/g, ' ').trim()
+          sectionText = sectionText.replace(/^\d+\.?\s?/g, '')
+          const sectionId = $(this).attr('data-pid')
+          articleSections.push({ sectionText, sectionId })
+        })
       resolve({
         error: null,
         articleId,
